@@ -71,8 +71,8 @@ education:
   - school: "哈尔滨工业大学"
     degree: "直博五年级 · 博士候选人"
     major: "计算学部 · 计算机科学与技术"
-    time: "2022.09 – 至今（预计 2027.09 毕业）"
-    badges: ["科协青培博士人才", "华为顶尖人才计划实习生"]
+    time: "2022.09 – 至今（预计 2027.06 毕业）"
+    badges: ["科协青培博士人才", "国家奖学金"]
     bullets:
       - "导师：刘挺教授（校长）；实验室：社会计算与交互机器人研究中心（SCIR）"
       - "研究方向：自然语言处理、大模型、Agentic RL、Harness Agent 训练、指令遵循"
@@ -81,7 +81,7 @@ education:
     degree: "本科"
     major: "计算机科学与技术"
     time: "2018.09 – 2022.07"
-    badges: ["国家奖学金", "ACM银牌"]
+    badges: ["ACM银牌", "国家奖学金"]
     bullets: []
 
 internship:

@@ -134,7 +134,7 @@ disableKinds = ["taxonomy", "term", "rss"]
             [[languages.en.params.education.list]]
             degree = "Ph.D. - Computer Science"
             university = "Harbin Institute of Technology"
-            dates = "2022.09 - 2027.09 (expected)"
+            dates = "2022.09 - 2027.06 (expected)"
             [[languages.en.params.education.list]]
             degree = "Bachelor - Computer Science"
             university = "Harbin Engineering University"
@@ -264,7 +264,7 @@ disableKinds = ["taxonomy", "term", "rss"]
             [[languages.zh.params.education.list]]
             degree = "博士 - 计算机科学与技术"
             university = "哈尔滨工业大学"
-            dates = "2022.09 - 2027.09（预计）"
+            dates = "2022.09 - 2027.06（预计）"
             [[languages.zh.params.education.list]]
             degree = "本科 - 计算机科学与技术"
             university = "哈尔滨工程大学"
