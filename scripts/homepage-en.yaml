@@ -19,10 +19,10 @@ experience:
   title: "AI Algorithm Engineer (Research Intern)"
   company: "Huawei (Beijing) · Xiaoyi Foundation Algorithm Dept."
   details: >-
-    As a research intern, led the pioneer exploration of system-level training
-    techniques for Xiaoyi's omni-modal large models: 12 research outcomes across
+    As a research intern, led the pioneer exploration of system-level post-training
+    techniques for Huawei Xiaoyi's large models: 12 research outcomes across
     Agentic RL, Harness Agent training and instruction following, 4 of which
-    shipped in Xiaoyi's production business.
+    shipped in Xiaoyi product releases.
   # 键 = CV internship.groups[].title（中文组名）。数组顺序 = 该组的条目顺序，
   # 与 CV 里的 items 一一对应（条数对不上时脚本报错）。
   groups:

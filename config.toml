@@ -126,7 +126,7 @@ disableKinds = ["taxonomy", "term", "rss"]
             # 这里允许 markdown：模板走 `| markdownify`（layouts/partials/summary.html）。
             # ⚠️ 别在字符串里加空行 —— 空行会让 markdownify 返回 <p>，嵌进外层 <p class="mb-0">
             #    是非法嵌套，浏览器会把外层 <p> 拆掉。
-            text = "I am a fifth-year Ph.D. student at Harbin Institute of Technology (advisor: Prof. Ting Liu), in the [Research Center for Social Computing and Information Retrieval (SCIR)](https://ir.hit.edu.cn/). My research focuses on Agentic RL, Harness Agent training and instruction following for large language models. I have published 9 first-author (incl. co-first) papers at NeurIPS, ICLR, ACL, EMNLP, NAACL, COLING and IPM — 4 CCF-A, 4 CCF-B, 1 SCI-Q1 — with 6 more CCF-A papers under review. I was among the first batch of Huawei Xiaoyi Top-Talent Program interns, and served as the intern lead of the department."
+            text = "I am a direct-PhD student at the Harbin Institute of Technology main campus, in the [Social Computing and Information Retrieval (SCIR) Lab](https://ir.hit.edu.cn/) (advisor: Prof. Ting Liu). My research focuses on Agentic RL, Harness Agent training and instruction following for large language models. I have published 9 first-author (incl. co-first) papers at NeurIPS, ICLR, ACL, EMNLP, NAACL, COLING and IPM — 4 CCF-A, 4 CCF-B, 1 SCI-Q1 — with 6 more CCF-A papers under review. I was among the first batch of the Huawei Xiaoyi Business Unit Top-Talent Program interns, and served as the intern lead of the department."
 
         [languages.en.params.education]
             enable = true
@@ -256,7 +256,7 @@ disableKinds = ["taxonomy", "term", "rss"]
         [languages.zh.params.summary]
             enable = true
             # 这里允许 markdown（模板走 `| markdownify`），用法见英文侧同样的注释。
-            text = "哈尔滨工业大学直博五年级（导师刘挺教授），[社会计算与交互机器人研究中心（SCIR）](https://ir.hit.edu.cn/)。研究方向为大模型 Agentic RL、Harness Agent 训练与指令遵循。以第一作者（含共一）在 NeurIPS、ICLR、ACL、EMNLP、NAACL、COLING、IPM 等顶级会议/期刊发表论文 9 篇（CCF-A 4 篇、CCF-B 4 篇、SCI-Q1 1 篇），另有 6 篇 CCF-A 在投。华为小艺顶尖人才计划首批实习生、部门实习生领头人。"
+            text = "哈尔滨工业大学本部，[SCIR实验室](https://ir.hit.edu.cn/)直博生（导师刘挺教授）。研究方向为大模型 Agentic RL、Harness Agent 训练与指令遵循。以第一作者（含共一）在 NeurIPS、ICLR、ACL、EMNLP、NAACL、COLING、IPM 等顶级会议/期刊发表论文 9 篇（CCF-A 4 篇、CCF-B 4 篇、SCI-Q1 1 篇），另有 6 篇 CCF-A 在投。华为小艺业务部的首批顶尖人才计划实习生、部门实习生领头人。"
 
         [languages.zh.params.education]
             enable = true

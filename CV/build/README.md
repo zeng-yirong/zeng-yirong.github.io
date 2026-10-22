@@ -1,8 +1,8 @@
-# 简历构建系统（一版一数据；模板一版一份，D 是例外）
+# 简历构建系统（一版一数据；模板一版一份，D/E 是例外）
 
-数据 → 模板 → HTML + A4 PDF。四个版本**各有各的数据文件**，不共享任何字段；
-模板通常一版一份，**只有 D 与 C 共用**（理由见下）。产物提交进仓库
-（A/B/C 的 HTML 由站点发布，D 不上线；PDF 供从仓库直接下载）。
+数据 → 模板 → HTML + A4 PDF。五个版本**各有各的数据文件**，不共享任何字段；
+模板通常一版一份，**只有 D 与 C 共用、E 与 B 共用**（理由见下）。产物提交进仓库
+（A/B/C/E 的 HTML 由站点发布，D 不上线；PDF 供从仓库直接下载）。
 
 ```
 CV/
@@ -15,26 +15,33 @@ CV/
     │   ├── A-general.yaml      # 通用版
     │   ├── B-institute.yaml    # 研究院版
     │   ├── C-talent.yaml       # 人才计划版
-    │   └── D-huawei.yaml       # 华为专供版（2026-10-08 新建，C 的派生版）
+    │   ├── D-huawei.yaml       # 华为专供版（2026-10-08 新建，C 的派生版）
+    │   └── E-institute-late.yaml  # 研究院版·2027.10 毕业（2026-10-21 新建，B 的派生版）
     ├── templates/              # 只管排版，不含任何内容
     │   ├── style-A-sidebar.html.j2        # 深蓝侧栏 + 白色正文（真双栏，含照片）
     │   ├── style-B-minimal.html.j2        # 极简单栏学术风（LaTeX 感，打印最佳，3 页，含照片+页脚页码）
     │   └── style-C-tech-timeline.html.j2  # 科技风·时间轴（hero + 时间轴，含照片；2026-09-30 起无渐变）
-    │                                      # ↑ D 也用它——「一版一模板」的唯一例外
+    │                                      # ↑ D 也用它——「一版一模板」的例外之一（另一处是 E 用 B 的）
     └── output/
-        ├── pdf/resume-{A-general,B-institute,C-talent,D-huawei}.pdf  # A 4 页、B/C/D 各 3 页（A4）
-        └── html/resume-D-huawei.html      # ★ D 不上线，HTML 落在这里（其余三份见 static/cv/）
+        ├── pdf/resume-{A-general,B-institute,C-talent,D-huawei,E-institute-late}.pdf
+        │                                                          # A 4 页、B/C/D/E 各 3 页（A4）
+        └── html/resume-D-huawei.html      # ★ D 不上线，HTML 落在这里（其余四份见 static/cv/）
 
-static/cv/                        # ★ A/B/C 的 HTML 产物在这里，**不在** build/output/ 下
+static/cv/                        # ★ A/B/C/E 的 HTML 产物在这里，**不在** build/output/ 下
     ├── resume-A-general.html
     ├── resume-B-institute.html
-    └── resume-C-talent.html
+    ├── resume-C-talent.html
+    └── resume-E-institute-late.html
 ```
 
 > **为什么 HTML 产物不在 `build/output/` 里**（2026-10-03 搬迁）：主页头部要链接这三份简历，
 > 而 Hugo 只发布 `static/` 下的东西。放进 `static/cv/` 后由 Hugo 原样复制到 `/cv/`，
 > 线上可直接打开（`https://zeng-yirong.github.io/cv/resume-A-general.html`），
 > 而且**没有第二份会漂移的副本**。PDF 不在站点上发布，仍留在 `build/output/pdf/`。
+>
+> ⚠️ 上线 ≠ 主页有链接：**E 上线但主页头部不加它**（本人 2026-10-21 选的）。它能从
+> `https://zeng-yirong.github.io/cv/resume-E-institute-late.html` 直接打开，只是主页那行
+> 仍是「通用 / 研究院 / 人才计划」三个。
 >
 > **例外是 D**（2026-10-08）：本人选的是「只出文件，不上线」，所以它的 HTML 与 PDF 都出到
 > `build/output/` 下、**不写进 `static/cv/`**，主页头部那行链接也不加它。开关是 `build.py` 的
@@ -54,16 +61,24 @@ static/cv/                        # ★ A/B/C 的 HTML 产物在这里，**不�
 | **B** | 研究院版 | `data/B-institute.yaml` | `style-B-minimal.html.j2` | `resume-B-institute.*` |
 | **C** | 人才计划版 | `data/C-talent.yaml` | `style-C-tech-timeline.html.j2` | `resume-C-talent.*` |
 | **D** | 华为专供版 | `data/D-huawei.yaml` | 同上（与 C 共用） | `resume-D-huawei.*` |
+| **E** | 研究院版·2027.10 毕业 | `data/E-institute-late.yaml` | 同上（与 B 共用） | `resume-E-institute-late.*` |
 
-一句话规则：`data/<名字>.yaml` → `resume-<名字>.*`（A/B/C 的 HTML 去 `static/cv/`，
+一句话规则：`data/<名字>.yaml` → `resume-<名字>.*`（A/B/C/E 的 HTML 去 `static/cv/`，
 D 的不上线、留 `output/html/`；PDF 一律留 `output/pdf/`）。
 看到数据文件名就知道产物名，不用记第二个映射表。
+
+**E 是 B 的派生版，且「跟着 B 走」**（本人 2026-10-21 定）：两份共用模板与全部内容，
+**有意只差预计毕业时间**（2027.06 → 2027.10，落在页眉「预计毕业：」与教育条目 `time` 两处）。
+所以**改 B 就得同步改 E**，`validate.py` 会把 E 的日期掩码回 2027.06 再与 B 逐字相比，
+差一条就报错（`E 与 B 除了毕业时间还有别的差异`）。它**不是冻结快照**。
+⚠️ 数据里的 `version:` 字段两份必须逐字相同——写成「研究院版（2027.10）」会因 ≥6 字被收进
+事实集合，从而被那条比对报成「E 多出」（`E-institute-late.yaml` 里也写了这条警告）。
 
 ## 日常用法
 
 ```bash
 cd CV/build
-python build.py                # 四份全出（HTML + PDF）
+python build.py                # 五份全出（HTML + PDF）
 python build.py --style C      # 只出人才计划版（字母 = 数据与模板名）
 python build.py --style D      # 只出华为专供版
 python build.py --no-pdf       # 只出 HTML，秒级预览
@@ -78,10 +93,11 @@ python validate.py --check-html  # 再加：渲染结果没漏事实（需先 bu
 
 ## 改内容的正确姿势
 
-**同一批事实写了四遍**——这是「一版一数据结构」的代价，必须正视
-（D 是 C 的派生版，跟着 C 一起改最省事：改完比对一下是不是只差那三处）：
+**同一批事实写了五遍**——这是「一版一数据结构」的代价，必须正视
+（两处派生版跟着母版一起改最省事：D 跟 C、E 跟 B。改完比对一下是不是只差那几处——
+`validate.py` 会直接告诉你）。
 
-1. 改任一份，就四份都改（论文、荣誉、经历、数字，四份里都有）。
+1. 改任一份，就五份都改（论文、荣誉、经历、数字，五份里都有）。
 2. 改完跑 `python build.py`，再跑 `python validate.py --check-html`。
 3. 校验器不关心各份的 schema（那正是它们该不同的地方），只看：
    - **A↔B 的事实集合是否逐字相同**（自动收集每份 YAML 里所有字符串标量，
@@ -91,6 +107,8 @@ python validate.py --check-html  # 再加：渲染结果没漏事实（需先 bu
      2026-09-28 那天 C 被单独重写过、A/B 没跟上，校验器如实报出 66 项差异。
      同日 A/B 已按 C 同步完毕，现在三份的事实集合是一致的，
      再冒出差异多半就是「改了 C 忘了改 A/B」——先去同步，别往 `ONLY_IN` 里加。
+   - **E 与 B 除了毕业时间必须逐字相同**（把 E 的 `2027.10` 掩码回 `2027.06` 再比集合）。
+     这一条是**判失败**的：E 是 B 的派生版且「跟着 B 走」，漏同步就得当场报出来。
      D 与 C 之间**已知且有意**的差异是 15/4 项（华为版简介三段的碎片 + 实习时间「至今」），
      项数变了才说明有人动过。
    - 一份**地标清单**（15 篇论文标题、6 项荣誉、9 条实习条目、关键数字…）
@@ -683,7 +701,7 @@ A/B/C 三份的 PDF 与改前逐页文字完全相同。
 - **主页跟着变了**：`data/publications.yaml` 由 `sync-homepage.py` 从 A 生成，重排后 IPM 那条
   也排到了 TinyJudge 之后——这是同一次重排带出来的，**不是两处各改一遍**。
 
-## 四份数据的结构（各自贴合自己的版式）
+## 五份数据的结构（各自贴合自己的版式）
 
 共同约定：段落顺序写在数据文件里；`**加粗**` 留在数据里由模板处理；
 某版不渲染的字段保留并注明 `# 未渲染（保留事实）`；照片路径不进数据文件。
@@ -883,7 +901,8 @@ B 的末页基本没动（289pt）——文字确实是变多了（C 有 6 条�
 另加了子点与徽章），只是都还在 4 页以内。
 
 > B 在当天晚些时候压到了 3 页（技能转注释 + 荣誉/项目并排），见上面 2026-09-29 那节。
-> 所以**现在的基线是 A 4 页、B/C/D 各 3 页**（D 是 2026-10-08 新增的华为专供版）。
+> 所以**现在的基线是 A 4 页、B/C/D/E 各 3 页**（D 是 2026-10-08 新增的华为专供版，
+> E 是 2026-10-21 新增的研究院版·2027.10 毕业）。
 
 - **D（华为专供版）**：结构、字段与 C **完全一样**（数据是 C 的副本），差别只有这几处：
   `order`（实习 ↔ 研究方向对调；**「研究方向」整段不显示**——两条 timeline 条目带
@@ -892,8 +911,13 @@ B 的末页基本没动（289pt）——文字确实是变多了（C 有 6 条�
   四个纵向留白旋钮（`page_top_pad: 32`、`pubs_gap: 10`、`subhead_gap: 18`，C 不写 = 20/20/30）。
   **字体与间距本身与 C 一致**（那一档 `compact` 收紧做出来又撤了，理由见上）。
   细节见上面 2026-10-08 那节，别在这里重复改。
+- **E（研究院版·2027.10 毕业）**：结构、字段与 B **完全一样**（数据是 B 的副本），
+  **全份只有两处不同**：`header.contact_lines` 里的「预计毕业：2027.10」与
+  `education[0].time` 里的「2022.09 – 至今（预计 2027.10 毕业）」。
+  其余一字不改，连 `version:` 都必须是「研究院版」（见上面版本表后面那段警告）。
+  ⚠️ 它是**跟着 B 维护**的派生版：改 B 就要同步 E，`validate.py` 会判失败。
 
-四份文件头都写了各自的字段说明与设计取舍，改之前先读那一段。
+五份文件头都写了各自的字段说明与设计取舍，改之前先读那一段。
 
 ## 本机调试小工具（分页与版式核对）
 
@@ -901,7 +925,7 @@ B 的末页基本没动（289pt）——文字确实是变多了（C 有 6 条�
 和「在投论文小标题孤零零留在页尾」就是这么抓出来的）：
 
 ```bash
-# 1) 页数（基线：A 4 页、B/C 各 3 页）
+# 1) 页数（基线：A 4 页、B/C/D/E 各 3 页）
 python -c "from pypdf import PdfReader; import glob; [print(f, len(PdfReader(f).pages)) for f in sorted(glob.glob('output/pdf/*.pdf'))]"
 
 # 2) 每页首尾文字的真实位置（pymupdf 的 y 是从上往下，单位 pt，A4 页高 843）
@@ -946,7 +970,7 @@ for i in range(d.page_count - 1):     # 上页底 150pt + 红缝 + 下页顶 150
   本人手改时把产出数字（`2+ 万条`/`42 类`/`139 个`/`8 倍`/`32%`/`+4%`）的加粗都去掉了。
   数量对不上就说明有人改了数据的加粗标记（数 `grep -o '\*\*' data/*.yaml` 时要扣掉注释里的那几对）。
 - **PDF 分页依赖本机字体**（模板首选 PingFang SC、回退微软雅黑）。
-  换一台机器重建，页数可能变。基线是 **A 4 页、B/C 各 3 页**，重建后请核对：
+  换一台机器重建，页数可能变。基线是 **A 4 页、B/C/D/E 各 3 页**，重建后请核对：
   ```bash
   python -c "from pypdf import PdfReader; import glob; [print(f, len(PdfReader(f).pages)) for f in sorted(glob.glob('output/pdf/*.pdf'))]"
   ```

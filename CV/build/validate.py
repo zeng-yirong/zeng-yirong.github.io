@@ -37,14 +37,20 @@ DATA_DIR = ROOT / "data"
 OUT_HTML = ROOT.parent.parent / "static" / "cv"
 
 DATA = {"A": "A-general.yaml", "B": "B-institute.yaml", "C": "C-talent.yaml",
-        "D": "D-huawei.yaml"}
+        "D": "D-huawei.yaml", "E": "E-institute-late.yaml"}
 HTML = {"A": "resume-A-general.html", "B": "resume-B-institute.html",
-        "C": "resume-C-talent.html", "D": "resume-D-huawei.html"}
-LABEL = {"A": "通用版", "B": "研究院版", "C": "人才计划版", "D": "华为专供版"}
-# 产物落点：A/B/C 发布进站（static/cv/），**D 不上线**（build/output/html/，见 build.py 的
+        "C": "resume-C-talent.html", "D": "resume-D-huawei.html",
+        "E": "resume-E-institute-late.html"}
+LABEL = {"A": "通用版", "B": "研究院版", "C": "人才计划版", "D": "华为专供版",
+         "E": "研究院版 2027.10"}
+# 产物落点：A/B/C/E 发布进站（static/cv/），**D 不上线**（build/output/html/，见 build.py 的
 # VARIANTS["D"]["publish"]）。--check-html 要按各版的真实落点去找文件。
-HTML_DIR = {"A": OUT_HTML, "B": OUT_HTML, "C": OUT_HTML, "D": ROOT / "output" / "html"}
-KEYS = "ABCD"          # 参与逐条核对与展示的版本；D 是 C 的派生版，同样要过地标与渲染检查
+HTML_DIR = {"A": OUT_HTML, "B": OUT_HTML, "C": OUT_HTML, "D": ROOT / "output" / "html",
+            "E": OUT_HTML}
+# 参与逐条核对与展示的版本；D 是 C 的派生版、E 是 B 的派生版，同样要过地标与渲染检查。
+# ⚠️ 这个串只驱动第 2、3 节。第 1 节的事实比对是**逐对硬编码**的（A↔B、A↔C、C↔D、E↔B），
+#    新加版本时别忘了在那边也接上——只改这里等于「地标查得到、内容漂移看不见」。
+KEYS = "ABCDE"
 
 # 段落名等结构性取值不是「事实」，参与比较只会产生噪音
 STRUCTURAL = {
@@ -151,7 +157,10 @@ LANDMARKS = [
     "yrzeng@ir.hit.edu.cn",
     "导师：刘挺教授（校长）",
     "社会计算与交互机器人研究中心（SCIR）",
-    "2027.06",   # A/C 写在学制的括号里，B 单列「预计毕业：」——三种写法都必须还在
+    # A/C 写在学制的括号里，B 单列「预计毕业：」——三种写法都必须还在。
+    # E 是 B 的派生版，**有意**把毕业时间写成 2027.10，故写成元组（见上面 137 行那条的用法）。
+    # 代价：这条会走「各版用词不同」的分支打印，不再显示次数——预期行为，不是毛病。
+    ("2027.06", "2027.10"),
     # 关键数字（最容易在改写时被顺手改掉）
     "139",
     "81→89",
@@ -241,6 +250,10 @@ UNRENDERED = {
         "在线策略蒸馏 OPD 在其上的应用（ICLR 2027 在投）",
     },
 }
+# E 与 B 共用模板、内容逐字相同（只差毕业时间），所以「哪些按设计不渲染」必然逐条一致。
+# **引用 B 的集合**而不是抄一份：抄写是这两份最可能悄悄走样的地方，而它们本就该永远相同。
+# 这里不做「是否失效」的额外校验——第 3 节的 stale 检查会按 E 的真实产物逐条验，够用。
+UNRENDERED["E"] = set(UNRENDERED["B"])
 
 
 def norm(s: str) -> str:
@@ -367,6 +380,27 @@ def main() -> int:
             print(f"      C 有而 D 没有：{x[:58]}")
     else:
         print(f"  D 与 C 一致（{len(fs['D'])} 项）")
+
+    # E = B 的派生版（2026-10-21 新建）：与 B 共用模板、共用全部内容，**有意**只差预计毕业
+    # 时间 2027.06 → 2027.10（落在页眉「预计毕业：」与教育条目 time 两处）。
+    # 与上面 D↔C 不同，这里**判失败**：本人的要求是「E 跟着 B 走」，两边本就该只差这一个日期。
+    #
+    # 做法是**掩码日期后要求完全相等**，而不是列举豁免项：把 E 的事实碎片里的 2027.10 换回
+    # 2027.06，再与 B 的集合逐条比。这样两个方向都抓得住（B 改了没同步 E、E 改了没跟着 B），
+    # 也不会因为 B 将来改措辞而变脆——不需要 ONLY_IN["E"]，掩码之后两边本就该一模一样。
+    # 报错时逐条打印，照着同步即可；这正是 A↔B 那套要求，只是多了「差一个日期」的豁免。
+    norm_e  = {f.replace("2027.10", "2027.06") for f in fs["E"]}
+    extra_e = norm_e - fs["B"]
+    miss_e  = fs["B"] - norm_e
+    if not extra_e and not miss_e:
+        print(f"  E 与 B 只差毕业时间（{len(fs['E'])} 项，掩码 2027.10→2027.06 后逐字相同）")
+    else:
+        bad += 1
+        print("  E 与 B 除了毕业时间还有别的差异（E 要跟着 B 走，先同步）：")
+        for x in sorted(miss_e):
+            print(f"    E 缺少（B 有）：{x}")
+        for x in sorted(extra_e):
+            print(f"    E 多出（B 没有）：{x}")
 
     print("== 2. 地标事实（论文/荣誉/经历/关键数字） ==")
     for fact in LANDMARKS:

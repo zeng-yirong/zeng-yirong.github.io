@@ -16,7 +16,7 @@
   dates: "2024.09 - 2026.09"
   sidebar_org: "华为（北京）小艺"
   sidebar_dates: "2024.09 - 2026.09"
-  details: "作为研究型实习生，负责小艺的全模态大模型系统训练技术的先导探索：在 Agentic RL、Harness Agent 训练、指令遵循方向产出 12 项研究成果，其中 4 项落地小艺业务。"
+  details: "作为研究型实习生，负责华为小艺大模型的系统后训练技术的先导探索：在 Agentic RL、Harness Agent 训练、指令遵循方向产出 12 项研究成果，其中 4 项落地小艺版本业务。"
   items:
     - details: "**Agentic RL 算法研发**"
     - details: "发现长程 Agentic RL 训练后期性能停滞/崩溃的一个关键原因是轨迹中的大量无效交互，通过提前截断轨迹 + token 掩码提升训练稳定性与上限【**NeurIPS 2026**; ICLR2027 在投】"

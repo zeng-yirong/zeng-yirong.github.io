@@ -60,10 +60,10 @@ sidebar:
 main_sections: [summary, education, research_focus, publications, internship, opensource, awards, projects]
 
 summary: >
-  哈尔滨工业大学直博五年级（导师刘挺教授），研究方向为大模型 Agentic RL、
+  哈尔滨工业大学本部，SCIR实验室直博生，研究方向为大模型 Agentic RL、
   Harness Agent 训练与指令遵循。以第一作者（含共一）在 NeurIPS、ICLR、ACL、
   EMNLP、NAACL、COLING、IPM 等顶级会议/期刊发表论文 9 篇（CCF-A 4 篇、CCF-B 4 篇、SCI-Q1 1 篇），
-  另有 6 篇 CCF-A 在投。华为小艺首批顶尖人才计划实习生、部门实习生领头人。
+  另有 6 篇 CCF-A 在投。华为小艺业务部的首批顶尖人才计划实习生、部门实习生领头人。
 
 # badges = 条目上的小徽章（模板 .badge）。原本只有 C 版把这两个学术身份挂在教育条目上，
 # 2026-09-28 起 A/B 跟进；A 侧栏的 title_chips 仍为空，别往那儿挪。
@@ -91,7 +91,9 @@ internship:
   role: "AI算法工程师"
   time: "2024.09 – 2026.09"
   badges: ["首批顶尖人才计划实习生", "部门实习生领头人（带 7 人实习生团队）"]
-  lead: "作为研究型实习生，负责小艺的全模态大模型系统训练技术的先导探索：在 Agentic RL、Harness Agent 训练、指令遵循方向产出 12 项研究成果，其中 4 项落地小艺业务。"
+  # 2026-10-21（本人）：技术口径换成「华为小艺大模型的系统后训练技术」（原「小艺的全模态大模型系统训练技术」），
+  #   「落地小艺业务」→「落地小艺版本业务」。D 版的个人简介里那句同源的话**有意未改**。
+  lead: "作为研究型实习生，负责华为小艺大模型的系统后训练技术的先导探索：在 Agentic RL、Harness Agent 训练、指令遵循方向产出 12 项研究成果，其中 4 项落地小艺版本业务。"
   # 分组顺序 = C 版：Agentic RL 提到第一位（它是这段经历最想让人看到的部分）。
   groups:
     - title: "Agentic RL 算法研发"

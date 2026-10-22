@@ -3,17 +3,19 @@
 """
 一条命令：data/<版本>.yaml（各自独立的数据源） -> 该版本的 HTML + PDF
 
-一版一数据；模板通常一版一份，**D 是唯一的例外**（与 C 共用一份，见 VARIANTS 里的注释）。
+一版一数据；模板通常一版一份，**有两处例外**：D 与 C 共用、E 与 B 共用（见 VARIANTS 里的注释）。
 各份数据不共享任何字段：
 
-  版本         数据文件                模板                            输出
-  A 通用版     data/A-general.yaml     style-A-sidebar.html.j2        resume-A-general.*
-  B 研究院版   data/B-institute.yaml   style-B-minimal.html.j2        resume-B-institute.*
-  C 人才计划版 data/C-talent.yaml      style-C-tech-timeline.html.j2  resume-C-talent.*
-  D 华为专供版 data/D-huawei.yaml      （同上，与 C 共用）             resume-D-huawei.*
+  版本         数据文件                      模板                            输出
+  A 通用版     data/A-general.yaml           style-A-sidebar.html.j2        resume-A-general.*
+  B 研究院版   data/B-institute.yaml         style-B-minimal.html.j2        resume-B-institute.*
+  C 人才计划版 data/C-talent.yaml            style-C-tech-timeline.html.j2  resume-C-talent.*
+  D 华为专供版 data/D-huawei.yaml            （同上，与 C 共用）             resume-D-huawei.*
+  E 研究院版   data/E-institute-late.yaml    （同 B，与 B 共用）             resume-E-institute-late.*
+              2027.10 毕业
 
 用法：
-  python build.py                # 四份全出（HTML + PDF）
+  python build.py                # 五份全出（HTML + PDF）
   python build.py --style C      # 只出人才计划版（字母 = 数据与模板名）
   python build.py --no-pdf       # 只出 HTML，快速预览
 
@@ -58,6 +60,12 @@ VARIANTS = {
     #     实习时间），照抄一份 411 行的模板只会让以后每改一次 C 的版式都要同步两遍。
     "D": {"basename": "D-huawei",    "data": "D-huawei.yaml",    "label": "华为专供版",
           "tpl": "style-C-tech-timeline.html.j2", "publish": False},
+    # E = B 的派生版（2026-10-21 本人要求）：与 B 共用模板与全部内容，**有意只差预计毕业时间**
+    #   （2027.06 → 2027.10）。publish 不写 = 默认 True，HTML 出到站点的 static/cv/。
+    #   ⚠️ E **跟着 B 维护**，不是冻结快照：以后改 B（措辞、论文、实习…）都要同步过来，
+    #   validate.py 的 E↔B 比对（把 E 的日期掩码回 2027.06 再与 B 逐字相比）会抓住漏同步。
+    "E": {"basename": "E-institute-late", "data": "E-institute-late.yaml",
+          "label": "研究院版 2027.10", "tpl": "style-B-minimal.html.j2"},
 }
 
 # 校验用：每版期望的顶层键，以及各版允许出现在顺序表里的段落名
@@ -79,6 +87,13 @@ BLOCKS = {                       # 顺序表里可写的「整块」段落名
     "D": {"summary", "publications", "awards", "skills"},
 }
 ORDER_KEY = {"A": "main_sections", "B": "sections", "C": "order", "D": "order"}
+
+# E 与 B **逐字同构**（只差数据里那个毕业时间），所以下面四张表一律**引用 B 的行**，
+# 不抄一遍：抄写是这两份最可能漂移的地方，而它们本就该永远相同。
+# （注意 BLOCKS 的值是 set，不是 dict —— 复制要 set() 而不是 dict()。）
+REQUIRED["E"]  = list(REQUIRED["B"])
+BLOCKS["E"]    = set(BLOCKS["B"])
+ORDER_KEY["E"] = ORDER_KEY["B"]
 
 # C 版数据里各结构的合法键。为什么值得单独挡一道：拼错的键（把 pgbreak 写成 pagebreak）
 # 在模板里只会取到 Undefined——不报错、不渲染、断页静默消失，肉眼很难发现。
@@ -285,6 +300,7 @@ FOOTER_BAND = {
     "C": "@page{size:A4;margin:0 0 10mm}",
     "D": "@page{size:A4;margin:0 0 10mm}",   # 与 C 共用模板，登记值也必须与 C 相同
 }
+FOOTER_BAND["E"] = FOOTER_BAND["B"]          # 同上：E 与 B 共用模板
 
 
 def to_pdf(html_path: Path, pdf_path: Path, page_numbers: bool = False):
