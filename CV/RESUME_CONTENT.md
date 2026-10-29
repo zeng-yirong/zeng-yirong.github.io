@@ -37,7 +37,7 @@
 - ▸ **指令遵循**：反馈信号质量瓶颈 → 约束密度控制，81→89 落地小艺主对话（ICLR'27 在投）；TinyJudge 轻量专家集成缓解 reward hack（ACL'26）；OPD 解耦-聚合 +4%（ICLR'27 在投）
 
 ## 4. 研究方向
-1. **Agentic RL**（2024.09–今）：训练稳定性与上限、自适应快慢思考、工具环境/数据合成、轻量 Harness 与 In-Harness RL；近期探索 Skill Curator 实现 Agent Skill 进化
+1. **Agentic RL**（2024–今）：训练稳定性与上限、自适应快慢思考、工具环境/数据合成、轻量 Harness 与 In-Harness RL；近期探索：原生的Harness RSI 实现与研究
 2. **Instruction Following**（2025.06–今）：RL 下泛化性机制、多模态 RLVR 数据合成（MIFS）、OPD 应用
 
 ## 5. 论文清单

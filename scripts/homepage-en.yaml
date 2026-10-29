@@ -48,15 +48,15 @@ experience:
 # 研究方向（主栏 interests）。键 = CV research_focus[].name（中文组名，逐字相同）。
 # bullets 与该组的 bullets 一一对应，条数对不上时脚本报错。
 #
-# ⚠️ time 必须**整串**给出，不能只给区间：CV 里写的是「2024.09 – 至今」，带中文
-#   「至今」，从 CV 推不出英文。脚本会校验这里的起始日期（"2024.09"）与 CV 一致，
+# ⚠️ time 必须**整串**给出，不能只给区间：CV 里写的是「2024 – 至今」，带中文
+#   「至今」，从 CV 推不出英文。脚本会校验这里的起始日期（"2024"）与 CV 一致，
 #   不一致就报错 —— 防的是「CV 改了日期、这里忘了跟着改」。
 research_focus:
   "智能体强化学习（Agentic RL）":
     name: "Agentic Reinforcement Learning"
-    time: "2024.09 - Present"
+    time: "2024 - Present"
     # ⚠️ 条数必须与 CV research_focus 里那条**逐条对应**（脚本会校验）。
-    # 2026-10-03：CV 里把「近期探索：通过训练 Skill 管理器…」注释掉了，这里也同步去掉；
+    # 2026-10-03：CV 里把「近期探索」那一条注释掉了，这里也同步去掉；
     # 那句在主页上仍然显示 —— 它被搬到了 sync-homepage.py 的 INTEREST_EXTRA（主页专属补充）。
     bullets:
       - "Acquiring environment and human feedback through tool calls and continuously updating model parameters to raise the performance ceiling — a mainstream post-training route for large models."

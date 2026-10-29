@@ -120,14 +120,14 @@ SOFTWARE_DEMO = {
 
 
 # 主页专属的研究方向补充条目：**CV 里没有，只出现在主页**。
-# 2026-10-03：按要求把「近期探索：通过训练 Skill 管理器…」从三份简历里注释掉了，
+# 2026-10-03：按要求把「近期探索」那一条从三份简历里注释掉了，
 # 但个人主页保留 —— 主页的 research_focus 是从 CV a 生成的，不能只删掉了事，
 # 所以那条搬到这里。键 = CV research_focus[].name（中文组名，逐字相同），
 # 值按语言各一份（中文侧也从 CV 里拿不到了，只能一起放这儿）。
 INTEREST_EXTRA = {
     "智能体强化学习（Agentic RL）": {
-        "zh": "近期探索：通过训练 Skill 管理器来实现 Agent Skill 的进化",
-        "en": "Recent exploration: evolving Agent Skills by training a Skill manager.",
+        "zh": "近期探索：原生的Harness RSI 实现与研究",
+        "en": "Recent exploration: native Harness RSI implementation and research.",
     },
 }
 
@@ -386,12 +386,12 @@ def gen_interests(cv, prose):
                                       "全部从 CV 生成" if lang == "zh"
                                       else "文案与 time 都来自 scripts/homepage-en.yaml"),
                          "",
-                         "为什么英文连 time 都要整串给：CV 里写的是「2024.09 – 至今」，",
+                         "为什么英文连 time 都要整串给：CV 里写的是「2024 – 至今」，",
                          "带中文「至今」，norm_date() 只换破折号、推不出英文。",
                          "",
                          "模板用原生 <details open> 渲染，一组一条；bullets 是纯文本，",
                          "不过 markdownify（CV 里这几条本来就没有 markdown）。",
-                         "（末尾那条「近期探索：通过训练 Skill 管理器…」是主页专属，",
+                         "（末尾那条「近期探索：原生的Harness RSI 实现与研究」是主页专属，",
                          "  来自 sync-homepage.py 的 INTEREST_EXTRA，CV 简历里已注释掉。）"])]
         for g in zh_groups:
             en = en_groups[g["name"]]
