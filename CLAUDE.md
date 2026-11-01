@@ -78,7 +78,7 @@ assets/scss/     SCSS 源
 static/          favicon.ico、assets/images/me.png（头像）
   cv/                    ★ 四个版本的简历 HTML（A/B/C/E，发布到 /cv/）
                           —— D 华为专供版**不上线**，HTML 在 CV/build/output/html/
-                          —— E 研究版·2027.10 毕业**上线但主页不链接**（直接开 /cv/resume-E-institute-late.html）
+                          —— E 研究版·2027.11 毕业**上线但主页不链接**（直接开 /cv/resume-E-institute-late.html）
 i18n/            en.yaml / zh.yaml，12 个键，两语言各一套全套键
 public/          本地构建产物，**已 gitignore**（线上由 CI 构建，见「上线路径」）
 CV/              简历构建系统（独立的一套，见 CV/build/README.md）
@@ -168,7 +168,7 @@ TOML 里裸键只属于第一张表头之前的根表，写到 `[languages]` 底
 
 CV 的五份数据里只有 **A**（`A-general.yaml`）与主页同形（有 `internship`/`publications`/
 `opensource` 块）；B 是 header+sections 结构、C 是 timeline 结构、D 是 C 的派生版
-（2026-10-08 加的华为专供版）、E 是 B 的派生版（2026-10-21 加，只差预计毕业时间 2027.10），
+（2026-10-08 加的华为专供版）、E 是 B 的派生版（2026-10-21 加，只差预计毕业时间 2027.11），
 字段都对不上。五份的事实由 `CV/build/validate.py` 保证一致，分三档：
 A↔B 逐字相同（否则判失败）；D↔C 有 15/4 项**有意**差异（华为版简介 + 实习时间「至今」），
 只报告不判失败；**E↔B 判失败**——把 E 的日期掩码回 2027.06 后必须与 B 逐字相同，

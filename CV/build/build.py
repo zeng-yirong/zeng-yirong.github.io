@@ -12,7 +12,7 @@
   C 人才计划版 data/C-talent.yaml            style-C-tech-timeline.html.j2  resume-C-talent.*
   D 华为专供版 data/D-huawei.yaml            （同上，与 C 共用）             resume-D-huawei.*
   E 研究院版   data/E-institute-late.yaml    （同 B，与 B 共用）             resume-E-institute-late.*
-              2027.10 毕业
+              2027.11 毕业
 
 用法：
   python build.py                # 五份全出（HTML + PDF）
@@ -61,11 +61,11 @@ VARIANTS = {
     "D": {"basename": "D-huawei",    "data": "D-huawei.yaml",    "label": "华为专供版",
           "tpl": "style-C-tech-timeline.html.j2", "publish": False},
     # E = B 的派生版（2026-10-21 本人要求）：与 B 共用模板与全部内容，**有意只差预计毕业时间**
-    #   （2027.06 → 2027.10）。publish 不写 = 默认 True，HTML 出到站点的 static/cv/。
+    #   （2027.06 → 2027.11）。publish 不写 = 默认 True，HTML 出到站点的 static/cv/。
     #   ⚠️ E **跟着 B 维护**，不是冻结快照：以后改 B（措辞、论文、实习…）都要同步过来，
     #   validate.py 的 E↔B 比对（把 E 的日期掩码回 2027.06 再与 B 逐字相比）会抓住漏同步。
     "E": {"basename": "E-institute-late", "data": "E-institute-late.yaml",
-          "label": "研究院版 2027.10", "tpl": "style-B-minimal.html.j2"},
+          "label": "研究院版 2027.11", "tpl": "style-B-minimal.html.j2"},
 }
 
 # 校验用：每版期望的顶层键，以及各版允许出现在顺序表里的段落名
