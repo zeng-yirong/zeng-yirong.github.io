@@ -28,7 +28,7 @@ page_numbers: true
 header:
   name: "曾屹荣"
   en_name: "Yirong Zeng"
-  tagline: "博士候选人 · 智能体强化学习 / 长程 Agent 训练"
+  tagline: "博士候选人 · 智能体强化学习 / 指令遵从"
   contact_lines:                  # 每个子数组 = 一行
     - ["18845723437", "yrzeng@ir.hit.edu.cn", "哈尔滨工业大学（本部）计算学部"]
     - ["导师：刘挺教授（校长）", "社会计算与交互机器人研究中心（SCIR）", "预计毕业：2027.06"]

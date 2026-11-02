@@ -18,11 +18,15 @@
 experience:
   title: "AI Algorithm Engineer (Research Intern)"
   company: "Huawei (Beijing) · Xiaoyi Foundation Algorithm Dept."
+  # 2026-11-03：结尾这句原在主页个人简介里，按要求挪到这里（简介改成「一段大厂基础模型
+  # 后训练实习经历」）。中文侧对应 scripts/sync-homepage.py 里的 ZH_EXPERIENCE_LEAD_SUFFIX。
   details: >-
     As a research intern, led the pioneer exploration of system-level post-training
     techniques for Huawei Xiaoyi's large models: 12 research outcomes across
     Agentic RL, Harness Agent training and instruction following, 4 of which
-    shipped in Xiaoyi product releases.
+    shipped in Xiaoyi product releases. I was among the first batch of the Huawei
+    Xiaoyi Business Unit Top-Talent Program interns and served as the intern lead
+    of the department.
   # 键 = CV internship.groups[].title（中文组名）。数组顺序 = 该组的条目顺序，
   # 与 CV 里的 items 一一对应（条数对不上时脚本报错）。
   groups:

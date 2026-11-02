@@ -20,6 +20,21 @@
 
                 <hr>
 
+                {{/* 求职状态（2026-11-02）：现用「姓名/头衔下的胶囊」，在 profile.html 里；
+                     微信号在 contact.html 右侧那一栏。下面这条**通栏版**是同日先做的，
+                     按本人要求改用胶囊后没删（本仓约定：不显示的部件以注释保留）。
+                     想换回去：取消下面两行注释，同时把 profile.html 里的胶囊和
+                     contact.html 里的微信号去掉，免得同一个信息出现两遍。
+
+                     ⚠️ 这条 HTML 注释必须真的闭合。2026-11-03 它的结尾漏了一个 `>`，
+                     于是注释从这儿一直延伸到 `resume-main` 结束处那个注释关闭符为止，
+                     中间的简介、研究方向、主栏四段和 resume-body 那一圈 div 整块消失，
+                     页面只剩页头 + 侧栏。Hugo 不报任何错，只有肉眼能看出来。
+                     改这段时保证「开」与「闭」成对（全仓可以用统计两串字符数量的办法查）。 */}}
+                <!--{{ if .Site.Params.job_search.enable }}
+                {{ partial "jobsearch.html" . }}
+                {{ end }}-->
+
                 {{ if .Site.Params.summary.enable }}
                 {{ partial "summary.html" . }}
                 {{ end }}

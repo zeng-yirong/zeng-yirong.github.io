@@ -105,6 +105,13 @@ def authors_of(pub, prose):
 # CV 里那条注释明确说「不要并排成两个身份」，主页当初把身份合进了标题，就按主页的写法定死在这里。
 ZH_EXPERIENCE_TITLE = "AI 算法工程师（研究型实习生）"
 
+# 主页「业界经历」的导语 = CV 的 internship.lead + 这一句。
+# 2026-11-03 按要求把它从主页个人简介搬到这段（简介里换成「一段大厂基础模型后训练实习经历」）。
+# **只加在主页**，不动 CV：CV 的 lead 一改，A↔B 的事实一致性校验（CV/build/validate.py）
+# 会立刻报出来，而且 A 与 B 得同时改 —— 一句话的主页措辞不值得牵动五份简历。
+# 英文侧对应 scripts/homepage-en.yaml 的 experience.details 结尾那句。
+ZH_EXPERIENCE_LEAD_SUFFIX = "华为小艺业务部的首批顶尖人才计划实习生、部门实习生领头人。"
+
 # 第 4 条开源（Demo）不在 CV 的 opensource 里 —— CV 的 projects 里是「惊堂木」，
 # 主页用的却是另一套措辞和另一个链接。整个条目写死在这里，并从 opensource 的生成里排除。
 SOFTWARE_DEMO = {
@@ -331,7 +338,8 @@ def gen_experience(cv, prose):
         # 日期就不会和主栏漂移。
         lines.append("  sidebar_org: %s" % q(norm_org_short(company)))
         lines.append("  sidebar_dates: %s" % q(dates))
-        lines.append("  details: %s" % q(prose["experience"]["details"] if lang == "en" else job["lead"]))
+        lead = prose["experience"]["details"] if lang == "en" else job["lead"] + ZH_EXPERIENCE_LEAD_SUFFIX
+        lines.append("  details: %s" % q(lead))
         lines.append("  items:")
         for g in zh_groups:
             en = en_groups[g["title"]]

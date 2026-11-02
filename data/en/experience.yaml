@@ -16,7 +16,7 @@
   dates: "2024.09 - 2026.09"
   sidebar_org: "Huawei (Beijing)"
   sidebar_dates: "2024.09 - 2026.09"
-  details: "As a research intern, led the pioneer exploration of system-level post-training techniques for Huawei Xiaoyi's large models: 12 research outcomes across Agentic RL, Harness Agent training and instruction following, 4 of which shipped in Xiaoyi product releases."
+  details: "As a research intern, led the pioneer exploration of system-level post-training techniques for Huawei Xiaoyi's large models: 12 research outcomes across Agentic RL, Harness Agent training and instruction following, 4 of which shipped in Xiaoyi product releases. I was among the first batch of the Huawei Xiaoyi Business Unit Top-Talent Program interns and served as the intern lead of the department."
   items:
     - details: "**Agentic RL Algorithm R&D**"
     - details: "Identified excessive invalid interactions in trajectories as a key cause of late-stage performance stagnation / collapse in long-horizon Agentic RL; improved training stability and the performance ceiling via early trajectory truncation + token masking 【**NeurIPS 2026**, ICLR 2027 under review】"

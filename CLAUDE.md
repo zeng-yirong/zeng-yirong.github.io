@@ -147,7 +147,7 @@ TOML 里裸键只属于第一张表头之前的根表，写到 `[languages]` 底
 |---|---|---|
 | 论文、开源、研究方向、华为实习 | `data/` | **脚本生成**，改 `CV/build/data/A-general.yaml` 后重跑 |
 | 英文译文 | `scripts/homepage-en.yaml` | 手工（译文无法从 CV 推出） |
-| 段落开关、颜色、头像、联系方式与三个 CV 链接、教育、社交、两段早期实习 | `config.toml` | 手工 |
+| 段落开关、颜色、头像、联系方式与三个 CV 链接、求职状态、教育、社交、两段早期实习 | `config.toml` | 手工 |
 
 `summary.text`（个人简介）**允许 markdown**（模板走 `| markdownify`，`summary.html`），
 目前用它给实验室挂了链接。⚠️ **别在字符串里加空行** —— 空行会让 markdownify 返回 `<p>`，
@@ -176,6 +176,12 @@ A↔B 逐字相同（否则判失败）；D↔C 有 15/4 项**有意**差异（�
 
 ### Partial 契约（改模板前先看）
 
+- ⚠️ **模板里的 HTML 注释必须成对**（`<!--` 与 `-->`）。2026-11-03 `index.html` 里那条被注释掉的
+  `jobsearch.html` include 结尾漏了一个 `>`，注释从那里一直延伸到后面 `resume-main` 处的关闭符，
+  把**简介、研究方向、主栏四段和 `resume-body` 一圈 div 整块吞掉**，页面只剩页头 + 侧栏，
+  而 `hugo` 构建**不报任何错**（模板也都照常执行，输出被当注释丢掉）。
+  症状是「主体内容没了」；查法是数每个模板文件里两串字符的出现次数，
+  或直接看模板派生的产物里某个字面量 div 还在不在。
 - `layouts/index.html` 主栏顺序写死：**interests → information → experience → projects → software**；
   侧栏（`sidebar.html`）：education → internships → awards → skills → hobbies → languages。
   - 2026-10-03 调整：`interests`（研究方向）从侧栏移到主栏顶部，位置在**头像+简介之后、论文之前**；
@@ -213,6 +219,18 @@ A↔B 逐字相同（否则判失败）；D↔C 有 15/4 项**有意**差异（�
 - `interests.html` 用**原生 `<details open>`** 渲染研究方向的分组，无 JS。
   Bootstrap 4 只给 `summary` 加了 `display:list-item`，原生三角一定会显示，
   要显式关掉再自己画（`.interest-summary` 那段，和段落折叠共用一套规则）。
+- 求职状态（2026-11-02 加）读 `.Site.Params.job_search`，**不是** `.Site.Data`
+  —— 它和 CV 无关，改 `config.toml` 即可（两棵 params 树各一份）。
+  **落在两处，读同一个 `job_search` 段**：
+  - `profile.html`：`label` 渲染成**姓名/头衔下的状态胶囊**（`.resume-status-pill`），
+    不滚动就能看到「求职中 · 2027 届博士」。
+  - `contact.html`：`wechat_label` + `wechat` 追加成右侧联系方式栏的最后一条 `<li>`
+    （走 `job_search` 而不是 `contact.list` —— 微信没有可点的 URL，做不成那里的 `<a>`）。
+  微信号靠 CSS 的 `user-select: all` 做成「单击整串选中」，**别改成复制按钮**（本站首页一个脚本都没有）。
+  ⚠️ **手机号不放主页**（本人要求），手机号只在简历里。
+  `index.html` 里另外注释掉了一条**通栏版**（`partials/jobsearch.html`，头部 `<hr>` 之后的整条），
+  那是同一天先做的样子，改成胶囊后按本仓约定留文件不留引用；想换回去要三处一起动，
+  否则同一个信息会出现两遍。
 - `internships.html` 里华为那条读 `data/<lang>/experience.yaml` 的 `sidebar_org` /
   `sidebar_dates`，**不往 `config.toml` 再抄一份** —— 抄了的话 CV 改日期时侧栏会和主栏
   并存两个不同的日期，没有任何机制拦得住。config 里只留主页独有、CV 里没有的两段。

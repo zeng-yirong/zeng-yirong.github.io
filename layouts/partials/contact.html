@@ -5,6 +5,15 @@
                                 <li class="mb-2"><i class="{{ .icon }} fa-fw fa-lg mr-2"></i><a class="resume-link" href="{{ .url | safeURL }}">{{ .text }}</a></li>
                                 {{ end }}
 
+                                {{/* 微信号（2026-11-02 加）：求职状态的一部分，读 job_search 段而不是
+                                     contact.list —— 微信没有可点的 URL，做不成上面那种 <a>。
+                                     ⚠️ 手机号**不要**加进来：本人要求主页只公开微信。 */}}
+                                {{ with .Site.Params.job_search }}
+                                {{ if .enable }}
+                                <li class="mb-2"><i class="fab fa-weixin fa-fw fa-lg mr-2"></i>{{ .wechat_label }}<span class="resume-wechat">{{ .wechat }}</span></li>
+                                {{ end }}
+                                {{ end }}
+
                                 {{/* 三个版本的简历（HTML）。产物在 static/cv/，Hugo 原样发布到 /cv/。
                                      必须走 relURL —— 用 relLangURL 的话英文页会拼出 /en/cv/…（404），
                                      和 head.html 里 favicon 那条是同一类坑。

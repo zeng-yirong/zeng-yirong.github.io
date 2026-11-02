@@ -1,0 +1,14 @@
+{{/* 求职状态通栏（2026-11-02 加）。位置在 index.html 里写死：
+                     头部 <hr> 之后、简介之前 —— 访客/HR 不滚动就能看到。
+                     文案与微信号全来自 config.toml 的 job_search 段（两棵 params 树各一份）。
+                     ⚠️ 微信号只做文本，不做按钮：样式里是 user-select: all，单击即整串选中，
+                        这样不引 JS（本站首页一个脚本都没有）。
+                     ⚠️ 手机号**不要**加进来：本人要求主页只公开微信。 */}}
+                {{ with .Site.Params.job_search }}
+                {{ if .enable }}
+                <div class="job-search">
+                    <span class="job-search-badge">{{ .label }}</span>
+                    <span class="job-search-item"><i class="fab fa-weixin fa-fw" aria-hidden="true"></i>{{ .wechat_label }}<span class="job-search-wechat">{{ .wechat }}</span></span>
+                </div><!--//job-search-->
+                {{ end }}
+                {{ end }}

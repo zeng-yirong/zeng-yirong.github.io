@@ -1,5 +1,17 @@
-
-                        <div class="resume-title col-12 col-md-6 col-lg-8 col-xl-9">
+<div class="resume-title col-12 col-md-6 col-lg-8 col-xl-9">
                             <h2 class="resume-name mb-0">{{ .Site.Params.profile.name }}</h2>
-                            <div class="resume-tagline mb-3 mb-md-0">{{ .Site.Params.profile.tagline }}</div>
+                            <div class="resume-tagline mb-2 mb-md-0">{{ .Site.Params.profile.tagline }}</div>
+
+                            {{/* 求职状态胶囊（2026-11-02 加）：紧跟头衔，进站第一眼就看到。
+                                 文案来自 config.toml 的 job_search.label（两棵 params 树各一份）。
+                                 原先做的是「头部下方通栏」（partials/jobsearch.html），
+                                 同日按本人要求改成这里的一枚胶囊；通栏版留在那个 partial 里没删。
+                                 微信号不在这里 —— 它在右侧 contact.html 那一栏。 */}}
+                            {{ with .Site.Params.job_search }}
+                            {{ if .enable }}
+                            <div class="resume-status">
+                                <span class="resume-status-pill">{{ .label }}</span>
+                            </div>
+                            {{ end }}
+                            {{ end }}
                         </div><!--//resume-title-->

@@ -206,6 +206,51 @@ a.theme-link {
     color: $theme-color-primary;
 }
 
+// 求职状态胶囊（2026-11-02）：姓名/头衔下面那一枚，文案见 config 的 job_search.label。
+// 配色沿用「开源」那一层淡暖白 + $c-orange 深橙（5.0:1，13px 粗体，达 AA），
+// **没有引入新色相**。圆点用段落标题那颗 $accent，纯装饰、不承载信息。
+.resume-status {
+    margin-top: .5rem;
+}
+
+.resume-status-pill {
+    display: inline-flex;
+    // flex-start 而不是 center：英文文案在手机上会折成两行，居中会让那颗圆点
+    // 落在两行中间（看着像被文字包围）。改成顶对齐 + 给圆点补半个行高的上边距，
+    // 它就跟第一行文字对齐，单行时也仍然是垂直居中。
+    align-items: flex-start;
+    gap: .4rem;
+    max-width: 100%;
+    padding: .15rem .65rem;
+    border: 1px solid rgba($c-orange, .28);
+    border-radius: 999px;
+    background: $tint-soft;
+    color: $c-orange;
+    font-size: .8125rem;
+    font-weight: 700;
+    line-height: 1.6;
+
+    &::before {
+        content: "";
+        flex: none;
+        // 半个行高（1.6 × 13px ≈ 20.8px 行盒）减去半个圆点，正好落在第一行的中线上
+        margin-top: .45rem;
+        width: .4rem;
+        height: .4rem;
+        border-radius: 50%;
+        background: $accent;
+    }
+}
+
+// 右侧联系方式栏里的微信号：单击整串选中，直接 Ctrl+C（全程无 JS）。
+.resume-wechat {
+    margin-left: .35rem;
+    font-weight: 600;
+    color: $ink;
+    user-select: all;
+    -webkit-user-select: all;
+}
+
 .resume-contact {
 	border-left: 1px solid $rule;
 	font-size: .75rem;
@@ -224,6 +269,45 @@ a.resume-link {
     border-radius: 50%;
     border: 3px solid #fff;
     box-shadow: 0 4px 14px rgba(16, 24, 40, .12);
+}
+
+/* 求职状态通栏（2026-11-02）：头部 <hr> 与简介之间的一条，内容在 partials/jobsearch.html。
+   ⚠️ 微信号用 user-select: all —— 单击任意一处就整串选中，直接 Ctrl+C 即可；
+      别改成「复制」按钮，那要引 JS，而本站首页至今一个脚本都没有。
+   ⚠️ 颜色只用已有 token：$c-orange 在白底 5.03:1、在 $tint-soft 上更高，别换更浅的橙
+      （原因见文件顶部那条注释）。 */
+.job-search {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .375rem .875rem;
+    margin: 0 0 .75rem;
+    padding: .55rem .9rem;
+    border-left: 4px solid $c-orange;
+    border-radius: 6px;
+    background: $tint-soft;
+    font-size: .9375rem;
+}
+
+.job-search-badge {
+    font-weight: 700;
+    color: $c-orange;
+}
+
+.job-search-item {
+    color: $muted-on-tint;
+
+    i {
+        margin-right: .35rem;
+    }
+}
+
+.job-search-wechat {
+    margin-left: .5rem;
+    font-weight: 600;
+    color: $ink;
+    user-select: all;
+    -webkit-user-select: all;
 }
 
 .resume-intro {

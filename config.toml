@@ -81,7 +81,7 @@ disableKinds = ["taxonomy", "term", "rss"]
         [languages.en.params.profile]
             enable = true
             name = "Yirong Zeng (曾屹荣)"
-            tagline = "Ph.D. Candidate · Agentic RL / Long-Horizon Agent Training"
+            tagline = "Ph.D. Candidate · Agentic RL / Instruction Following"
             avatar = "me.png"
 
         [languages.en.params.contact]
@@ -121,12 +121,23 @@ disableKinds = ["taxonomy", "term", "rss"]
                 url = "/cv/resume-C-talent.html"
                 text = "Talent"
 
+        # 求职状态（2026-11-02 加）：label 渲染成**姓名/头衔下的状态胶囊**，wechat 那行落在
+        # 右侧联系方式栏（contact.html 里读这一段的 wechat_label / wechat）。
+        # 只放微信：本人明确要求不把手机号公开在主页上（手机号只在简历 PDF 里）。
+        # 微信号在样式里是 user-select: all —— 单击即可整串选中复制，所以没有复制按钮、不引 JS。
+        # ⚠️ 另有一条「通栏版」partials/jobsearch.html，现在没被引用（index.html 里注释着）。
+        [languages.en.params.job_search]
+            enable = true
+            label = "Open to internships & campus hiring · Let's talk"
+            wechat_label = "WeChat"
+            wechat = "abc1040695332"
+
         [languages.en.params.summary]
             enable = true
             # 这里允许 markdown：模板走 `| markdownify`（layouts/partials/summary.html）。
             # ⚠️ 别在字符串里加空行 —— 空行会让 markdownify 返回 <p>，嵌进外层 <p class="mb-0">
             #    是非法嵌套，浏览器会把外层 <p> 拆掉。
-            text = "I am a direct-PhD student at the Harbin Institute of Technology main campus, in the [Social Computing and Information Retrieval (SCIR) Lab](https://ir.hit.edu.cn/) (advisor: Prof. Ting Liu). My research focuses on Agentic RL, Harness Agent training and instruction following for large language models. I have published 9 first-author (incl. co-first) papers at NeurIPS, ICLR, ACL, EMNLP, NAACL, COLING and IPM — 4 CCF-A, 4 CCF-B, 1 SCI-Q1 — with 6 more CCF-A papers under review. I was among the first batch of the Huawei Xiaoyi Business Unit Top-Talent Program interns, and served as the intern lead of the department."
+            text = "I am a direct-PhD student at the Harbin Institute of Technology main campus, in the [Social Computing and Information Retrieval (SCIR) Lab](https://ir.hit.edu.cn/) (advisor: Prof. Ting Liu). My research focuses on Agentic RL post-training and instruction following for large language models. I have published 9 first-author (incl. co-first) papers at NeurIPS, ICLR, ACL, EMNLP, NAACL, COLING and IPM — 4 CCF-A, 4 CCF-B, 1 SCI-Q1 — with 6 more CCF-A papers under review. I have completed a foundation-model reinforcement learning post-training internship at a major tech company."
 
         [languages.en.params.education]
             enable = true
@@ -134,7 +145,7 @@ disableKinds = ["taxonomy", "term", "rss"]
             [[languages.en.params.education.list]]
             degree = "Ph.D. - Computer Science"
             university = "Harbin Institute of Technology"
-            dates = "2022.09 - 2027.06 (expected)"
+            dates = "2022.09 - 2027.10 (expected)"
             [[languages.en.params.education.list]]
             degree = "Bachelor - Computer Science"
             university = "Harbin Engineering University"
@@ -218,7 +229,7 @@ disableKinds = ["taxonomy", "term", "rss"]
         [languages.zh.params.profile]
             enable = true
             name = "曾屹荣 (Yirong Zeng)"
-            tagline = "博士候选人 · 智能体强化学习 / 长程 Agent 训练"
+            tagline = "博士候选人 · 智能体强化学习 / 指令遵从"
             avatar = "me.png"
 
         [languages.zh.params.contact]
@@ -253,10 +264,17 @@ disableKinds = ["taxonomy", "term", "rss"]
                 url = "/cv/resume-C-talent.html"
                 text = "人才计划"
 
+        # 求职状态（2026-11-02 加），说明见英文侧同样的注释。
+        [languages.zh.params.job_search]
+            enable = true
+            label = "求职中（实习 & 校招）· 欢迎交流"
+            wechat_label = "微信"
+            wechat = "abc1040695332"
+
         [languages.zh.params.summary]
             enable = true
             # 这里允许 markdown（模板走 `| markdownify`），用法见英文侧同样的注释。
-            text = "哈尔滨工业大学本部，[SCIR实验室](https://ir.hit.edu.cn/)直博生（导师刘挺教授）。研究方向为大模型 Agentic RL、Harness Agent 训练与指令遵循。以第一作者（含共一）在 NeurIPS、ICLR、ACL、EMNLP、NAACL、COLING、IPM 等顶级会议/期刊发表论文 9 篇（CCF-A 4 篇、CCF-B 4 篇、SCI-Q1 1 篇），另有 6 篇 CCF-A 在投。华为小艺业务部的首批顶尖人才计划实习生、部门实习生领头人。"
+            text = "哈尔滨工业大学本部，[SCIR实验室](https://ir.hit.edu.cn/)直博生（导师刘挺教授）。研究方向为大模型 Agentic RL后训练与指令遵循。以第一作者（含共一）在 NeurIPS、ICLR、ACL、EMNLP、NAACL、COLING、IPM 等顶级会议/期刊发表论文 9 篇（CCF-A 4 篇、CCF-B 4 篇、SCI-Q1 1 篇），另有 6 篇 CCF-A 在投。一段大厂的基础模型强化学习后训练实习经历。"
 
         [languages.zh.params.education]
             enable = true
@@ -264,7 +282,7 @@ disableKinds = ["taxonomy", "term", "rss"]
             [[languages.zh.params.education.list]]
             degree = "博士 - 计算机科学与技术"
             university = "哈尔滨工业大学"
-            dates = "2022.09 - 2027.06（预计）"
+            dates = "2022.09 - 2027.10（预计）"
             [[languages.zh.params.education.list]]
             degree = "本科 - 计算机科学与技术"
             university = "哈尔滨工程大学"
