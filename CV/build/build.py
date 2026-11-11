@@ -7,11 +7,11 @@
 各份数据不共享任何字段：
 
   版本         数据文件                      模板                            输出
-  A 通用版     data/A-general.yaml           style-A-sidebar.html.j2        resume-A-general.*
-  B 研究院版   data/B-institute.yaml         style-B-minimal.html.j2        resume-B-institute.*
-  C 人才计划版 data/C-talent.yaml            style-C-tech-timeline.html.j2  resume-C-talent.*
-  D 华为专供版 data/D-huawei.yaml            （同上，与 C 共用）             resume-D-huawei.*
-  E 研究院版   data/E-institute-late.yaml    （同 B，与 B 共用）             resume-E-institute-late.*
+  A 通用版     data/A-general.yaml           style-A-sidebar.html.j2        zengyirong-resume-A-general.*
+  B 研究院版   data/B-institute.yaml         style-B-minimal.html.j2        zengyirong-resume-B-institute.*
+  C 人才计划版 data/C-talent.yaml            style-C-tech-timeline.html.j2  zengyirong-resume-C-talent.*
+  D 华为专供版 data/D-huawei.yaml            （同上，与 C 共用）             zengyirong-resume-D-huawei.*
+  E 研究院版   data/E-institute-late.yaml    （同 B，与 B 共用）             zengyirong-resume-E-institute-late.*
               2027.11 毕业
 
 用法：
@@ -360,13 +360,14 @@ def main():
 
         out_html = OUT_HTML if v.get("publish", True) else OUT_HTML_LOCAL
         out_html.mkdir(parents=True, exist_ok=True)
-        hp = out_html / f"resume-{v['basename']}.html"
+        # 2026-11-11（本人要求）：产物名统一加 zengyirong- 前缀，下载/附件里能看出是谁的简历。
+        hp = out_html / f"zengyirong-resume-{v['basename']}.html"
         hp.write_text(render(env, st, d), encoding="utf-8")
         line = f"  {v['label']:<7} {hp.name}"
         if not v.get("publish", True):
             line += "（不上线：产物在 build/output/，不在站点里）"
         if not args.no_pdf:
-            pp = OUT_PDF / f"resume-{v['basename']}.pdf"
+            pp = OUT_PDF / f"zengyirong-resume-{v['basename']}.pdf"
             to_pdf(hp, pp, page_numbers=bool(d.get("page_numbers")))
             line += f"  + {pp.name}  (~{page_count(pp)} 页)"
         print(line)

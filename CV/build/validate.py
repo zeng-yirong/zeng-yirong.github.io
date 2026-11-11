@@ -38,9 +38,9 @@ OUT_HTML = ROOT.parent.parent / "static" / "cv"
 
 DATA = {"A": "A-general.yaml", "B": "B-institute.yaml", "C": "C-talent.yaml",
         "D": "D-huawei.yaml", "E": "E-institute-late.yaml"}
-HTML = {"A": "resume-A-general.html", "B": "resume-B-institute.html",
-        "C": "resume-C-talent.html", "D": "resume-D-huawei.html",
-        "E": "resume-E-institute-late.html"}
+HTML = {"A": "zengyirong-resume-A-general.html", "B": "zengyirong-resume-B-institute.html",
+        "C": "zengyirong-resume-C-talent.html", "D": "zengyirong-resume-D-huawei.html",
+        "E": "zengyirong-resume-E-institute-late.html"}
 LABEL = {"A": "通用版", "B": "研究院版", "C": "人才计划版", "D": "华为专供版",
          "E": "研究院版 2027.11"}
 # 产物落点：A/B/C/E 发布进站（static/cv/），**D 不上线**（build/output/html/，见 build.py 的
@@ -90,6 +90,13 @@ ONLY_IN = {
         # 注意 A 只是不把这两个数字**当亮点陈列**：「12 项研究成果、4 项落地小艺」这句
         # 仍写在三份的实习 lead 里，所以 LANDMARKS 与第 2 节都不受影响。
         "华为研究成果", "成果落地小艺",
+        # 2026-11-11（本人要求）：B/E 两份「研究院版」的简介末句改成
+        # 「一段大厂的业务基础模型强化学习后训练实习经历。」（不点名华为）；
+        # A 通用版 / C 人才计划版 / D 华为专供版保留原句「华为小艺业务部…领头人。」。
+        # 这是 B 与 A/C 之间唯一有意的话术差异；E 跟 B 走，E↔B 仍只差毕业时间。
+        "SCI-Q1 1 篇）， 另有 6 篇 CCF-A 在投。华为小艺业务部的首批顶尖人才计划实习生",
+        "部门实习生领头人。",
+        "SCI-Q1 1 篇）， 另有 6 篇 CCF-A 在投。一段大厂的业务基础模型强化学习后训练实习经历。",
     },
     # C 原来还有 5 条豁免（hero 标语 + 教育条目上的 4 个短标签），2026-09-28 的
     # A/B→C 同步之后 A/B 也有了同样的标语与同一批徽章文字，它们从「C 独有」变成三份共有。
@@ -333,8 +340,11 @@ def main() -> int:
     # 判断标准变了：以前「有差异」是常态，现在「有差异」是信号——多半是新改的措辞没同步。
     ref = "A"
     for k in "BC":
-        extra = fs[k] - fs[ref] - ONLY_IN.get(k, set())
-        miss  = fs[ref] - fs[k] - ONLY_IN.get(ref, set())
+        # 豁免按「版本」登记，两个方向都要减：B 的简介末句与 A/C 不同时，
+        # 旧句会落在 miss 里、新句落在 extra 里，只减 ref 的豁免会漏掉前者。
+        allowed = ONLY_IN.get(k, set()) | ONLY_IN.get(ref, set())
+        extra = fs[k] - fs[ref] - allowed
+        miss  = fs[ref] - fs[k] - allowed
         if k == "C":
             if extra or miss:
                 # 差异不多时逐条列出来：只剩一两条的时候，数量本身说明不了问题，

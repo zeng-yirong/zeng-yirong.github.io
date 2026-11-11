@@ -112,13 +112,13 @@ disableKinds = ["taxonomy", "term", "rss"]
                 icon = "fas fa-file-alt"
                 prefix = "CV (中文)"
                 [[languages.en.params.contact.cv.list]]
-                url = "/cv/resume-A-general.html"
+                url = "/cv/zengyirong-resume-A-general.html"
                 text = "General"
                 [[languages.en.params.contact.cv.list]]
-                url = "/cv/resume-B-institute.html"
+                url = "/cv/zengyirong-resume-B-institute.html"
                 text = "Institute"
                 [[languages.en.params.contact.cv.list]]
-                url = "/cv/resume-C-talent.html"
+                url = "/cv/zengyirong-resume-C-talent.html"
                 text = "Talent"
 
         # 求职状态（2026-11-02 加）：label 渲染成**姓名/头衔下的状态胶囊**，wechat 那行落在
@@ -255,13 +255,13 @@ disableKinds = ["taxonomy", "term", "rss"]
                 icon = "fas fa-file-alt"
                 prefix = "CV"
                 [[languages.zh.params.contact.cv.list]]
-                url = "/cv/resume-A-general.html"
+                url = "/cv/zengyirong-resume-A-general.html"
                 text = "通用"
                 [[languages.zh.params.contact.cv.list]]
-                url = "/cv/resume-B-institute.html"
+                url = "/cv/zengyirong-resume-B-institute.html"
                 text = "研究院"
                 [[languages.zh.params.contact.cv.list]]
-                url = "/cv/resume-C-talent.html"
+                url = "/cv/zengyirong-resume-C-talent.html"
                 text = "人才计划"
 
         # 求职状态（2026-11-02 加），说明见英文侧同样的注释。

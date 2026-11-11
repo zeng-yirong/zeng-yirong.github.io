@@ -23,24 +23,24 @@ CV/
     │   └── style-C-tech-timeline.html.j2  # 科技风·时间轴（hero + 时间轴，含照片；2026-09-30 起无渐变）
     │                                      # ↑ D 也用它——「一版一模板」的例外之一（另一处是 E 用 B 的）
     └── output/
-        ├── pdf/resume-{A-general,B-institute,C-talent,D-huawei,E-institute-late}.pdf
+        ├── pdf/zengyirong-resume-{A-general,B-institute,C-talent,D-huawei,E-institute-late}.pdf
         │                                                          # A 4 页、B/C/D/E 各 3 页（A4）
-        └── html/resume-D-huawei.html      # ★ D 不上线，HTML 落在这里（其余四份见 static/cv/）
+        └── html/zengyirong-resume-D-huawei.html      # ★ D 不上线，HTML 落在这里（其余四份见 static/cv/）
 
 static/cv/                        # ★ A/B/C/E 的 HTML 产物在这里，**不在** build/output/ 下
-    ├── resume-A-general.html
-    ├── resume-B-institute.html
-    ├── resume-C-talent.html
-    └── resume-E-institute-late.html
+    ├── zengyirong-resume-A-general.html
+    ├── zengyirong-resume-B-institute.html
+    ├── zengyirong-resume-C-talent.html
+    └── zengyirong-resume-E-institute-late.html
 ```
 
 > **为什么 HTML 产物不在 `build/output/` 里**（2026-10-03 搬迁）：主页头部要链接这三份简历，
 > 而 Hugo 只发布 `static/` 下的东西。放进 `static/cv/` 后由 Hugo 原样复制到 `/cv/`，
-> 线上可直接打开（`https://zeng-yirong.github.io/cv/resume-A-general.html`），
+> 线上可直接打开（`https://zeng-yirong.github.io/cv/zengyirong-resume-A-general.html`），
 > 而且**没有第二份会漂移的副本**。PDF 不在站点上发布，仍留在 `build/output/pdf/`。
 >
 > ⚠️ 上线 ≠ 主页有链接：**E 上线但主页头部不加它**（本人 2026-10-21 选的）。它能从
-> `https://zeng-yirong.github.io/cv/resume-E-institute-late.html` 直接打开，只是主页那行
+> `https://zeng-yirong.github.io/cv/zengyirong-resume-E-institute-late.html` 直接打开，只是主页那行
 > 仍是「通用 / 研究院 / 人才计划」三个。
 >
 > **例外是 D**（2026-10-08）：本人选的是「只出文件，不上线」，所以它的 HTML 与 PDF 都出到
@@ -57,13 +57,13 @@ static/cv/                        # ★ A/B/C/E 的 HTML 产物在这里，**不
 
 | 版本 | 用途 | 数据文件 | 模板 | 产物 |
 | --- | --- | --- | --- | --- |
-| **A** | 通用版 | `data/A-general.yaml` | `style-A-sidebar.html.j2` | `resume-A-general.*` |
-| **B** | 研究院版 | `data/B-institute.yaml` | `style-B-minimal.html.j2` | `resume-B-institute.*` |
-| **C** | 人才计划版 | `data/C-talent.yaml` | `style-C-tech-timeline.html.j2` | `resume-C-talent.*` |
-| **D** | 华为专供版 | `data/D-huawei.yaml` | 同上（与 C 共用） | `resume-D-huawei.*` |
-| **E** | 研究院版·2027.11 毕业 | `data/E-institute-late.yaml` | 同上（与 B 共用） | `resume-E-institute-late.*` |
+| **A** | 通用版 | `data/A-general.yaml` | `style-A-sidebar.html.j2` | `zengyirong-resume-A-general.*` |
+| **B** | 研究院版 | `data/B-institute.yaml` | `style-B-minimal.html.j2` | `zengyirong-resume-B-institute.*` |
+| **C** | 人才计划版 | `data/C-talent.yaml` | `style-C-tech-timeline.html.j2` | `zengyirong-resume-C-talent.*` |
+| **D** | 华为专供版 | `data/D-huawei.yaml` | 同上（与 C 共用） | `zengyirong-resume-D-huawei.*` |
+| **E** | 研究院版·2027.11 毕业 | `data/E-institute-late.yaml` | 同上（与 B 共用） | `zengyirong-resume-E-institute-late.*` |
 
-一句话规则：`data/<名字>.yaml` → `resume-<名字>.*`（A/B/C/E 的 HTML 去 `static/cv/`，
+一句话规则：`data/<名字>.yaml` → `zengyirong-resume-<名字>.*`（A/B/C/E 的 HTML 去 `static/cv/`，
 D 的不上线、留 `output/html/`；PDF 一律留 `output/pdf/`）。
 看到数据文件名就知道产物名，不用记第二个映射表。
 
@@ -930,7 +930,7 @@ python -c "from pypdf import PdfReader; import glob; [print(f, len(PdfReader(f).
 
 # 2) 每页首尾文字的真实位置（pymupdf 的 y 是从上往下，单位 pt，A4 页高 843）
 python -c "
-import pymupdf; d = pymupdf.open('output/pdf/resume-C-talent.pdf'); H = d[0].rect.height
+import pymupdf; d = pymupdf.open('output/pdf/zengyirong-resume-C-talent.pdf'); H = d[0].rect.height
 for i, pg in enumerate(d, 1):
     ws = sorted(pg.get_text('words'), key=lambda w: w[1])
     line = lambda y: ' '.join(w[4] for w in ws if abs(w[1]-y) < 3)[:60]
@@ -943,7 +943,7 @@ for i, pg in enumerate(d, 1):
 ```python
 import pymupdf, os
 from PIL import Image
-d = pymupdf.open(r"...\output\pdf\resume-C-talent.pdf")
+d = pymupdf.open(r"...\output\pdf\zengyirong-resume-C-talent.pdf")
 Z, H, W = 1.9, d[0].rect.height, d[0].rect.width
 
 def shot(page, top, height):          # 裁 page 页上从 top 开始、高 height 的一条
