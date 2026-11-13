@@ -61,9 +61,9 @@ VARIANTS = {
     "D": {"basename": "D-huawei",    "data": "D-huawei.yaml",    "label": "华为专供版",
           "tpl": "style-C-tech-timeline.html.j2", "publish": False},
     # E = B 的派生版（2026-10-21 本人要求）：与 B 共用模板与全部内容，**有意只差预计毕业时间**
-    #   （2027.06 → 2027.11）。publish 不写 = 默认 True，HTML 出到站点的 static/cv/。
+    #   （2027.09 → 2027.11）。publish 不写 = 默认 True，HTML 出到站点的 static/cv/。
     #   ⚠️ E **跟着 B 维护**，不是冻结快照：以后改 B（措辞、论文、实习…）都要同步过来，
-    #   validate.py 的 E↔B 比对（把 E 的日期掩码回 2027.06 再与 B 逐字相比）会抓住漏同步。
+    #   validate.py 的 E↔B 比对（把 E 的日期掩码回 2027.09 再与 B 逐字相比）会抓住漏同步。
     "E": {"basename": "E-institute-late", "data": "E-institute-late.yaml",
           "label": "研究院版 2027.11", "tpl": "style-B-minimal.html.j2"},
 }
