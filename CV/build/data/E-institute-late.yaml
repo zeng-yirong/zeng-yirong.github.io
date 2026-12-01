@@ -136,17 +136,17 @@ internship:
   groups:
     - title: "Agentic RL 算法研发"
       items:
-        - "发现长程 Agentic RL 训练后期性能停滞/崩溃的一个关键原因是轨迹中的大量无效交互，通过提前截断轨迹 + token 掩码提升训练稳定性与上限【**NeurIPS 2026**; ICLR2027 在投】"
-        - "提出解耦熵约束策略，实现大模型使用工具时依据问题复杂度自适应调整快慢思考模式 【**AutoTool, ICLR 2026**】"
+        - "针对多轮长程 Agentic RL 训练中的大量无效工具交互的问题，提出通过提前截断轨迹以及轮次级别地非对称优势掩码提升RL训练稳定性与上限【**NeurIPS 2026**; ICLR2027 在投】"
+        - "自适应快慢思考研究，提出在RL训练中，解耦熵约束策略，实现在与环境交互过程中根据问题难度自适应调整思考模式 【**AutoTool, ICLR 2026**】"
         - "昇腾训练生态适配，探索 RL 训练信用分配机制，发表首篇面向通用领域基于 GRPO 进行 Agentic Tool Use 训练的论文【**Tool Zero, EMNLP 2025**; iTool, EMNLP 2025】"
-    - title: "Harness Agent 训练体系搭建"
+    - title: "长程 Work Agent 训练体系搭建"
       items:
         - "构建 SFT 数据生产流水线，产出 2+ 万条数据、覆盖 42 类 Harness 使用场景，支撑大规模 Agent 训练数据供给【NeurIPS 2026】"
         - "主导搭建 139 个 Agentic RL Tool 环境，支撑业务 Agentic RL 先导探索【ICLR 2027 在投】"
         - "设计轻量化 Harness，支撑大规模在线 In-Harness RL 训练，训练资源开销减少 8 倍、推理开销减少 32%【AAAI 2027 在投】"
     - title: "Agent 指令遵循性能提升"
       items:
-        - "发现 RL 影响指令遵从能力的关键瓶颈是反馈信号质量，提出多约束下的密度控制，低成本提升指令遵从性能上限，落地小艺自研模型，对话满意度 **81→89**【ICLR 2027 在投】"
+        - "探索RL训练下，影响 Agentic 指令遵循能力的关键因素，提出多约束下的密度控制策略，提高Reward 奖励精度，以实现低成本提升指令遵循能力，落地小艺自研模型，对话满意度 **81→89**【ICLR 2027 在投】"
         - "轻量专家集成方法缓解多约束场景下强化学习的 reward hack 问题：平均性能 +10%、奖励精度 +12%、训练速度 3× 【**TinyJudge, ACL 2026**】"
         - "探索在线策略蒸馏（OPD）在指令遵从中的应用，解耦-聚合修正教师在多约束下的分布，性能 +4%【ICLR 2027 在投】"
 
@@ -155,9 +155,7 @@ research_focus:
     time: "2024 – 至今"
     bullets:
       - "通过工具调用获取环境与人类反馈、持续更新模型参数来提升性能上限，是大模型后训练的主流技术路线"
-      - "研究覆盖：长程训练的稳定性与上限提升（NeurIPS 2026、EMNLP 2025×2、ICLR2027 在投）、自适应快慢思考（ICLR 2026）、工具环境与数据合成（NeurIPS 2026、ICLR 2027 在投）、轻量化 Harness 与 In-Harness RL（AAAI 2027 在投）"
-      # 2026-10-03 按要求从简历里注释掉（个人主页保留）。
-      # - "近期探索：原生的Harness RSI 实现与研究"
+      - "研究覆盖：长程RL训练的奖励信用分配与上限提升（NeurIPS 2026、EMNLP 2025×2、ICLR2027 在投）、自适应快慢思考（ICLR 2026）、RL交互环境与数据合成（NeurIPS 2026、ICLR 2027 在投）、轻量化 Harness 与 In-Harness RL（AAAI 2027 在投）"
   - name: "指令遵循（Instruction Following）"
     time: "2025.06 – 至今"
     bullets:
