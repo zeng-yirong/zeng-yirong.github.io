@@ -34,10 +34,9 @@
                 但它只落在加粗的会议名上（不是正文），别再往深里压。
      加新颜色前先问一句：这一处是不是真的需要第 4 个色相。 */
   /* --top-pad = 续页（第 2 页起）的页顶留白。**由数据覆盖**：数据里写 page_top_pad: N 就是
-     N 像素，不写则是 20px（C 的老值）。2026-10-08 加：D 华为专供版嫌末页尾部太空，要求
-     「增大 2、3 页的页顶留白」——两者共用一个模板，所以这个值不能写死。
+     N 像素，不写则是 20px（老值）。
      注意它**不**管第 1 页：第 1 页的页顶留白是 .content 自己的 padding（见下），
-     C 的三页页顶曾经刻意对齐（都 20px），D 是有意让续页更宽——别把 .content 也改成 var()。 */
+     三页页顶本来是对齐的——别把 .content 也改成 var()。 */
   :root{--brand:#5f65cc;--brand2:#8b5cf6;--ink:#1e293b;--muted:#64748b;--bg:#f8fafc;--card:#fff;--hl:#d5901d;
         --page-pad:64px;--rail-pad:22px;
         --top-pad:20px;
@@ -102,9 +101,9 @@
      留白不能加在 <section> 上——那会把段落标题一起推右，
      「研究方向/开源项目/项目经历」的标题就跟另外六段不齐了。 */
   /* 2026-10-08：导轨外壳也吃 `--top-pad`（**每个碎片一份**，同 ol.pubs 那套）。
-     起因是 D 的实习经历现在允许跨页（个人简介加长后第 1 页装不下），而碎片不带页顶留白——
+     起因是实习经历可能允许跨页（个人简介加长后第 1 页装不下），而碎片不带页顶留白——
      实测续页的第一行文字落在纸边 **2pt** 处，正是本人以前抱怨过的「第 2 页上边距太小」。
-     盒首那一份用负外边距抵掉（margin 不参与碎片克隆），所以**没有碎片的版本（C）一个像素不动**。 */
+     盒首那一份用负外边距抵掉（margin 不参与碎片克隆），所以**没有碎片的版本一个像素不动**。 */
   .timeline,.rail{padding-left:var(--rail-pad);padding-top:var(--top-pad);
                   margin-top:calc(-1 * var(--top-pad));
                   -webkit-box-decoration-break:clone;box-decoration-break:clone}
@@ -190,7 +189,7 @@
      就整块挪到第 2 页，第 1 页尾部于是空出约 80pt（本人说「页边距很大」）。
      拆开的代价用 `.gtitle{break-after:avoid}` 兜住：组标题绝不会与它的第一条要点分家。
      ⚠️ 原先这里是 break-inside:avoid，理由是「整块挪走的代价远小于把分组拆开」——
-     那条在 C 成立（C 的实习段整段在后一页、每组都装得下），在 D 不成立，故改成允许拆。 */
+     那条在 C 成立（C 的实习段整段在后一页、每组都装得下），但仍改成允许拆，用 .gtitle 兜住组标题与首条要点。 */
   .tl-group{break-inside:auto}
   .gtitle{break-after:avoid}
   /* 续页页顶留白（本人 2026-09-30：「第二页上边距太小」）。
@@ -198,7 +197,7 @@
      原来是贴着纸边起的（实测文字 y=8.1pt，而第 3 页是 16.4pt）。
      碎片是 CSS 管不到的，但 box-decoration-break:clone 能让 padding 在**每个碎片上各画一份**，
      于是续页的列表也从 padding-top 处开始。`--top-pad` = .content/.pgbreak 的同一个值（20px），
-     三页页顶对齐；D 版把 --top-pad 调大了（见 :root 那段注释），这里跟着变大。
+     三页页顶对齐；--top-pad 可由数据调大，这里跟着变。
      代价：这个 padding 在**每个碎片**上都画，所以 h2 下面那段也多出同样一道缝。 */
   /* 论文标题与列表之间不再叠一层：ol.pubs 自带 20px 的碎片留白（见下一条），
      若 h2 的 12px 也留着，第 1 页那道缝会变成 32px。用 :has 只挑论文段的 h2。
@@ -261,16 +260,15 @@
      **两处（.pgbreak 与 ol.pubs）必须同值**——26→20px 是 2026-09-30 加页码时一起调的：
      页脚让出 10mm 后第 3 页差了约 5pt 装不下最后那行并排，从这儿省出来的（改一个不改另一个，
      各页页顶就会差 4pt，肉眼能看出来）。**它们现在都走同一个变量**，所以不会各改各的。
-     ⚠️ 调大 = 每页少装内容：C 的余量只有几十 pt，调它必须复核页数（D 是 2026-10-08
-     有意调大的——末页尾部太空，见 README）。 */
+     ⚠️ 调大 = 每页少装内容：C 的余量只有几十 pt，调它必须复核页数。 */
   .subhead.pgbreak{margin-top:0}   /* 「在投论文」另起一页时别把 20px 的段间距叠加上去 */
   /* 「在投论文（CCF-A，N 篇）」小标题的上下留白。本人 2026-10-08 的原话是
      「与前后文的间隔反了——需要前面大于后面」。小标题按排版惯例就该**离上文远、离下文近**，
      原先却是 12px 上 / 8px 下，再叠上后面那条 ol.pubs 自身的 20px 碎片留白，
      盒子口径成了「上 20px、下 28px」——视觉上离下文反而更远。
      现在把留白全挪到上方：**margin 30px 0 0**（下面那 20px 由列表自己给）。
-     实测视觉留白（量到卡片边框）：**上 22.6pt、下 16.5pt**，方向对了，C/D 都仍是 3 页。
-     代价：这一段总高比原版多 10px（12+8=20 → 30+0），换来第 2 页尾部少 7pt（C 余 45、D 余 67）。 */
+     实测视觉留白（量到卡片边框）：**上 22.6pt、下 16.5pt**，方向对了，C 仍是 3 页。
+     代价：这一段总高比原版多 10px（12+8=20 → 30+0），换来第 2 页尾部少 7pt（C 余 45）。 */
   .subhead{font-size:13px;color:var(--brand2);padding-top:var(--top-pad);
            margin:calc(var(--subhead-gap) - var(--top-pad)) 0 0;break-after:avoid}
   .awards li{list-style:none;font-size:12.5px;margin-bottom:6px;padding-left:20px;position:relative}
@@ -298,14 +296,14 @@
   .cols2{display:grid;grid-template-columns:1fr 1fr;gap:0 22px;align-items:start;break-inside:avoid}
   /* 个人简介：纯色底，不用渐变（本人要求）。2026-09-30 一度改成中性浅底 + 一道 inset 竖线，
      本人否掉后回到原来的靛蓝淡底 + 同色系细边，那道竖线也一并撤掉。
-     2026-10-08：summary 允许写**字符串数组**（D 华为专供版是两段），数组时同一个浅底框里
+     2026-10-08：summary 允许写**字符串数组**，数组时同一个浅底框里
      放多个 <p>（`.summary` 落在外面的 div 上）——所以这里要把 <p> 自己的外边距收掉，
-     并给第二段起加 7px 段间距。C 是单段（summary 是字符串），这两条规则命中不到任何元素。 */
+     并给第二段起加 7px 段间距。当前各版都是单段字符串，这两条规则命中不到任何元素。 */
   .summary{background:#eef2ff;border:1px solid #e0e7ff;border-radius:12px;
            padding:12px 16px;font-size:12.5px;color:#334155}
   .summary p{margin:0}.summary p+p{margin-top:7px}
 
-  /* ---- 并排行也会落在页首（D 实测过），同样补一份页顶留白 --------------------------
+  /* ---- 并排行也会落在页首（实测过），同样补一份页顶留白 --------------------------
      与 .pubs / .timeline 一个套路：负外边距抵掉盒首那份，所以 C（从不跨页）零影响。
      `.subhead` 的同类处理写在它自己那条规则里（见上）。 */
   .cols2{padding-top:var(--top-pad);margin-top:calc(-1 * var(--top-pad))}

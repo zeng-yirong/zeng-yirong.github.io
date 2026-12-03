@@ -76,9 +76,9 @@ scripts/         仓库自己的小工具
 layouts/         本站的模板（原 themes/hugo-devresume-theme/layouts，已提升到根）
 assets/scss/     SCSS 源
 static/          favicon.ico、assets/images/me.png（头像）
-  cv/                    ★ 四个版本的简历 HTML（A/B/C/E，发布到 /cv/）
-                          —— D 华为专供版**不上线**，HTML 在 CV/build/output/html/
+  cv/                    ★ 五个版本的简历 HTML（A/B/C/E/E-data，发布到 /cv/）
                           —— E 研究版·2027.11 毕业**上线但主页不链接**（直接开 /cv/zengyirong-resume-E-institute-late.html）
+                          —— E-data Agent 数据版**上线但主页不链接**（投递阿里巴巴用；直接开 /cv/zengyirong-resume-E-data.html）
 i18n/            en.yaml / zh.yaml，12 个键，两语言各一套全套键
 public/          本地构建产物，**已 gitignore**（线上由 CI 构建，见「上线路径」）
 CV/              简历构建系统（独立的一套，见 CV/build/README.md）
@@ -86,8 +86,6 @@ CV/              简历构建系统（独立的一套，见 CV/build/README.md�
 
 ⚠️ **`static/cv/` 里是提交进仓库的产物**（由 `CV/build/build.py` 生成，2026-10-03 从
 `CV/build/output/html/` 搬过来，为的是让主页头部能链接它们 —— Hugo 只发布 `static/` 下的东西）。
-**2026-10-08 起 `output/html/` 又有人住了**：D 华为专供版按本人要求「只出文件、不上线」，
-HTML 出在那里（`VARIANTS["D"]["publish"] = False`）。**不上线 ≠ 保密**：仓库是公开的。
 CI 只跑 `hugo --minify`、**不跑 build.py**：改了 CV 数据却忘了重跑并提交，线上就是旧简历，
 **Hugo 不会报任何错**。唯一防线是 `python CV/build/validate.py --check-html`。
 
@@ -167,14 +165,15 @@ TOML 里裸键只属于第一张表头之前的根表，写到 `[languages]` 底
 以及一张显式的覆盖表。**组名/条数对不上时脚本直接报错**，不会静默漏内容。
 
 CV 的五份数据里只有 **A**（`A-general.yaml`）与主页同形（有 `internship`/`publications`/
-`opensource` 块）；B 是 header+sections 结构、C 是 timeline 结构、D 是 C 的派生版
-（2026-10-08 加的华为专供版）、E 是 B 的派生版（2026-10-21 加，只差预计毕业时间 2027.11），
-字段都对不上。五份的事实由 `CV/build/validate.py` 保证一致，分三档：
+`opensource` 块）；B 是 header+sections 结构、C 是 timeline 结构、E 是 B 的派生版
+（2026-10-21 加，只差预计毕业时间 2027.11）、F 是 E 的岗位定向版（2026-12-03 加，
+`E-data.yaml`，研究方向改为「Agent 数据与评测」），字段都对不上。各份的事实由
+`CV/build/validate.py` 的地标清单兜底，比较分三档：
 A↔B 除一处**有意**差异外逐字相同（否则判失败）：B 的预计毕业时间是 2027.09，
-A/C/D 仍是 2027.06（2026-11-13 本人要求）；简介末句五份统一为「一段大厂的业务基础模型
-强化学习后训练实习经历。」（2026-12-02 本人要求，原 B/E 专属话术推广到全部）；
-D↔C 有 17/3 项**有意**差异（华为版简介 + 实习时间「至今」），
-只报告不判失败；**E↔B 判失败**——把 E 的日期掩码回 2027.09 后必须与 B 逐字相同，
+A/C 仍是 2027.06（2026-11-13 本人要求）；简介末句 A/B/C/E 四份统一为「一段大厂的业务基础模型
+强化学习后训练实习经历。」（2026-12-02 本人要求，F 是定向改写，不套用）；
+F↔E 只报告差异、不判失败，F 豁免「指令遵循（Instruction Following）」这一条地标；
+**E↔B 判失败**——把 E 的日期掩码回 2027.09 后必须与 B 逐字相同，
 因为 E 是「跟着 B 走」的派生版（改 B 忘了同步 E 会被当场报出来）。
 
 ### Partial 契约（改模板前先看）

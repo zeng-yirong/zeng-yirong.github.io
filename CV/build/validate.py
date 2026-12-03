@@ -37,20 +37,17 @@ DATA_DIR = ROOT / "data"
 OUT_HTML = ROOT.parent.parent / "static" / "cv"
 
 DATA = {"A": "A-general.yaml", "B": "B-institute.yaml", "C": "C-talent.yaml",
-        "D": "D-huawei.yaml", "E": "E-institute-late.yaml"}
+        "E": "E-institute-late.yaml", "F": "E-data.yaml"}
 HTML = {"A": "zengyirong-resume-A-general.html", "B": "zengyirong-resume-B-institute.html",
-        "C": "zengyirong-resume-C-talent.html", "D": "zengyirong-resume-D-huawei.html",
-        "E": "zengyirong-resume-E-institute-late.html"}
-LABEL = {"A": "通用版", "B": "研究院版", "C": "人才计划版", "D": "华为专供版",
-         "E": "研究院版 2027.11"}
-# 产物落点：A/B/C/E 发布进站（static/cv/），**D 不上线**（build/output/html/，见 build.py 的
-# VARIANTS["D"]["publish"]）。--check-html 要按各版的真实落点去找文件。
-HTML_DIR = {"A": OUT_HTML, "B": OUT_HTML, "C": OUT_HTML, "D": ROOT / "output" / "html",
-            "E": OUT_HTML}
-# 参与逐条核对与展示的版本；D 是 C 的派生版、E 是 B 的派生版，同样要过地标与渲染检查。
-# ⚠️ 这个串只驱动第 2、3 节。第 1 节的事实比对是**逐对硬编码**的（A↔B、A↔C、C↔D、E↔B），
+        "C": "zengyirong-resume-C-talent.html",
+        "E": "zengyirong-resume-E-institute-late.html",
+        "F": "zengyirong-resume-E-data.html"}
+LABEL = {"A": "通用版", "B": "研究院版", "C": "人才计划版",
+         "E": "研究院版 2027.11", "F": "Agent数据版"}
+# 参与逐条核对与展示的版本；E 是 B 的派生版、F 是 E 的岗位定向版，同样要过地标与渲染检查。
+# ⚠️ 这个串只驱动第 2、3 节。第 1 节的事实比对是**逐对硬编码**的（A↔B、A↔C、F↔E、E↔B），
 #    新加版本时别忘了在那边也接上——只改这里等于「地标查得到、内容漂移看不见」。
-KEYS = "ABCDE"
+KEYS = "ABCEF"
 
 # 段落名等结构性取值不是「事实」，参与比较只会产生噪音
 STRUCTURAL = {
@@ -93,10 +90,9 @@ ONLY_IN = {
         # 注意 A 只是不把这两个数字**当亮点陈列**：「12 项研究成果、4 项落地小艺」这句
         # 仍写在三份的实习 lead 里，所以 LANDMARKS 与第 2 节都不受影响。
         "华为研究成果", "成果落地小艺",
-        # 2026-12-02（本人要求）：简介末句已统一到五份，B 不再有专属话术差异。
+        # 2026-12-02（本人要求）：简介末句已统一到各份，B 不再有专属话术差异。
         # 原先 2026-11-11 只给 B/E 用的「一段大厂的业务基础模型…」现在 A/C 也用同一句，
         # 所以原先登记在这里的三条（B 旧句 + E 新句）全部删除。
-        # D 的简介是华为版的整段重写，本来就不含这句，属 D↔C 的既知差异。
     },
     # C 原来还有 5 条豁免（hero 标语 + 教育条目上的 4 个短标签），2026-09-28 的
     # A/B→C 同步之后 A/B 也有了同样的标语与同一批徽章文字，它们从「C 独有」变成三份共有。
@@ -113,7 +109,7 @@ ONLY_IN = {
     },
 }
 
-# 2026-12-02（本人要求）：E 的简介末句已同步到 A/B/C/D，五份现在写法相同，
+# 2026-12-02（本人要求）：E 的简介末句已同步到 A/B/C，各份现在写法相同，
 # 原先用于豁免「E 与 B 简介末句不同」的 E_SUMMARY_DIFF 随之删除。
 # 若以后又出现**有意**的版本差异，先确认不是漏改，再按「两边都减」的方式加回来。
 
@@ -147,7 +143,8 @@ LANDMARKS = [
     # 实习：单位 + 3 个分组标题 + 领头人身份
     "华为（北京）小艺 · 基础算法开发部",
     # 2026-12-02（本人要求）：组名从「Harness Agent 训练体系搭建」改成「长程 Work Agent 训练体系搭建」
-    "长程 Work Agent 训练体系搭建",
+    # 2026-12-03：F（E-data）定向版写作「长程 Work Agent 数据体系搭建」——同义改写，两种都认。
+    ("长程 Work Agent 训练体系搭建", "长程 Work Agent 数据体系搭建"),
     "Agentic RL 算法研发",          # 2026-09-30 本人把三份的「核心算法研发」都删了「核心」二字
     "Agent 指令遵循性能提升",
     # A/B 写「带 7 人团队」；C 于 2026-09-28 改成「带 7 人实习生团队」（本人手改，语义更准）。
@@ -159,7 +156,8 @@ LANDMARKS = [
     "惊堂木 — 虚假信息检测系统小程序",
     "活字大模型开源项目",
     "ClawLoop",
-    "ClawForge (EnvCraft)",
+    # 2026-12-03：F（E-data）把开源项目名从「ClawForge (EnvCraft)」简写成「EnvCraft」。
+    ("ClawForge (EnvCraft)", "EnvCraft"),
     "MIFS",
     # 研究方向两条主线
     "智能体强化学习（Agentic RL）",
@@ -168,8 +166,10 @@ LANDMARKS = [
     "18845723437",
     "yrzeng@ir.hit.edu.cn",
     "导师：刘挺教授（校长）",
-    "社会计算与交互机器人研究中心（SCIR）",
-    # A/C/D 写 2027.06，B 写 2027.09，E 写 2027.11——三种写法都必须还在。
+    # 2026-12-03：F（E-data）写作「社会计算与交互机器人研究中心（赛尔实验室）」，有的位置不带括号。
+    # 用中心名本身做地标，各版写法都包含它。
+    "社会计算与交互机器人研究中心",
+    # A/C 写 2027.06，B 写 2027.09，E 写 2027.11——三种写法都必须还在。
     # E 是 B 的派生版，**有意**把毕业时间写成 2027.11，故写成元组（见上面 137 行那条的用法）。
     # 代价：这条会走「各版用词不同」的分支打印，不再显示次数——预期行为，不是毛病。
     ("2027.06", "2027.09", "2027.11"),
@@ -184,6 +184,13 @@ LANDMARKS = [
     "⭐ 33",
     "⭐ 91",   # ClawForge/EnvCraft；2026-09-30 从 46→60、时间 2026.07→2026.06；2026-10-07 60→91
 ]
+
+# 版本级地标豁免：F（E-data，阿里 Agent 数据岗定向版）按本人 2026-12-03 要求，
+# 把「研究方向」里的指令遵循替换成「Agent 数据与评测」，因此这一条地标不再要求出现在 F 中。
+# 只豁免「方向标签」：指令遵循的工作仍出现在实习分组（Agent 指令遵循性能提升）
+# 与多篇论文（TinyJudge、Precision Bounds、Constraint-Decoupled 等）里。
+# 其它版本仍必须保留这条地标——别把豁免扩大到整个 LANDMARKS。
+LANDMARK_EXEMPT = {"F": {"指令遵循（Instruction Following）"}}
 
 # 刻意不渲染的（数据里有、页面上没有），逐条写明理由，对应数据文件里的「# 未渲染」注释。
 # 清单里的每一条都必须「真的没渲染」，否则第 3 条检查会报「豁免已失效」——
@@ -231,41 +238,14 @@ UNRENDERED = {
         "一作已发表论文", "CCF-A 已发表",
         *HIDDEN_NOTES,
     },
-    # D 与 C 同模板、同结构（数据是 C 的副本），不渲染的那些字符串一模一样。
-    # 唯一要留意的：D 的 summary 换成了华为版，所以「summary 里也出现的字符串」在 D 里
-    # 仍然渲染着——与 C 的情况一致，照抄即可。
-    "D": {
-        "LLM Post-training",
-        "哈尔滨工业大学（本部）计算学部",
-        # 注意这里**没有**「成果落地小艺」（C 那份有）：本人 2026-10-08 改简介时，
-        # 第三段写成「…并把成果落地小艺自研模型」，这个串就在页面上出现了——
-        # 豁免清单的反向检查当场报「已失效」，所以按提示删掉。
-        # 它作为 kpis_hidden 的标签仍然没渲染，但校验器比的是子串，页面看得见就不算豁免。
-        "华为研究成果", "带教实习生(领头人)",
-        "一作已发表论文", "CCF-A 已发表",
-        *HIDDEN_NOTES,
-        # 「研究方向」整段在 D 里**不显示**（2026-10-08 本人定，见 D 数据文件 order 里的注释）：
-        # 简介第三段「科研经历」已经覆盖了那两条研究主线，而加了第三段之后 4 页变 3 页
-        # 就靠撤这一段。数据仍在（两条 research_focus 带 `unrendered: true`），
-        # 所以**地标清单照旧通过**——第 2 条查的是数据、不是页面。
-        # 下面这些字符串都只在那一整段里出现过，列在这里 = 「按设计不渲染」；
-        # 哪天把那段放回来，它们会立刻报「豁免已失效」，照着删即可。
-        "智能体强化学习（Agentic RL）", "指令遵循（Instruction Following）",
-        "2024 – 至今", "2025.06 – 至今",
-        "通过工具调用获取环境与人类反馈", "持续更新模型参数来提升性能上限，是大模型后训练的主流技术路线",
-        "长程RL训练的奖励信用分配与上限提升（NeurIPS 2026", "EMNLP 2025×2",
-        "自适应快慢思考（ICLR 2026）", "RL交互环境与数据合成（NeurIPS 2026",
-        "ICLR2027 在投）", "轻量化 Harness 与 In-Harness RL（AAAI 2027 在投）",
-        "在给出回答的同时额外满足用户指定的约束条件，是智能体对话与长程任务执行的必备能力",
-        "RL 训练下指令遵从泛化性机制与上限提升（ACL 2026",
-        "ICLR 2027 在投）", "多模态指令遵循 RL 数据合成（ACL-ARR 在投）",
-        "在线策略蒸馏 OPD 在其上的应用（ICLR 2027 在投）",
-    },
 }
 # E 与 B 共用模板、内容逐字相同（只差毕业时间），所以「哪些按设计不渲染」必然逐条一致。
 # **引用 B 的集合**而不是抄一份：抄写是这两份最可能悄悄走样的地方，而它们本就该永远相同。
 # 这里不做「是否失效」的额外校验——第 3 节的 stale 检查会按 E 的真实产物逐条验，够用。
 UNRENDERED["E"] = set(UNRENDERED["B"])
+# F 与 B/E 共用模板，技能段同样隐藏、隐藏的 note 也相同，所以「按设计不渲染」与 B 一致。
+# 它的研究方向是正常渲染的，只是内容换成了「Agent 数据与评测」，不影响这份清单。
+UNRENDERED["F"] = set(UNRENDERED["B"])
 
 
 def norm(s: str) -> str:
@@ -380,21 +360,20 @@ def main() -> int:
         for x in sorted(extra):
             print(f"    {k} 多出（{ref} 没有）：{x}")
 
-    # D = C 的派生版（华为专供，2026-10-08 新建）：一份数据、一个模板都跟 C 同源，
-    # **有意**只差三处——① 模块顺序（只动 order，不进事实集合）② 个人简介换成华为版
-    # ③ 实习条目时间 2024.09 – 2026.09 → 2024.09 – 至今。所以与 C 一样只报差异、不判失败。
-    # 项数突然变多 = 有人改了数据却没同步，或者在别处也动了措辞。
-    extra_d = fs["D"] - fs["C"] - ONLY_IN.get("D", set())
-    miss_d  = fs["C"] - fs["D"] - ONLY_IN.get("D", set())
-    if extra_d or miss_d:
-        print(f"  D 与 C 措辞不同：D 独有 {len(extra_d)} 项、C 独有 {len(miss_d)} 项"
-              "（有意：简介是华为版、实习时间「至今」；不判失败）")
-        for x in sorted(extra_d)[:4]:
-            print(f"      D 有而 C 没有：{x[:58]}")
-        for x in sorted(miss_d)[:4]:
-            print(f"      C 有而 D 没有：{x[:58]}")
+    # F = E 的岗位定向版（2026-12-03，阿里 Agent 数据岗）：研究方向换成
+    # 「Agent 数据与评测」、简介与实习/开源顺序重写，所以与 E 必然不同。
+    # 只报告差异、不判失败；事实不丢由第 2 条地标清单保证（含 F 的专属豁免）。
+    extra_f = fs["F"] - fs["E"]
+    miss_f  = fs["E"] - fs["F"]
+    if extra_f or miss_f:
+        print(f"  F 与 E 措辞不同：F 独有 {len(extra_f)} 项、E 独有 {len(miss_f)} 项"
+              "（岗位定向版，不判失败）")
+        for x in sorted(extra_f)[:4]:
+            print(f"      F 有而 E 没有：{x[:58]}")
+        for x in sorted(miss_f)[:4]:
+            print(f"      E 有而 F 没有：{x[:58]}")
     else:
-        print(f"  D 与 C 一致（{len(fs['D'])} 项）")
+        print(f"  F 与 E 一致（{len(fs['F'])} 项）")
 
     # E = B 的派生版（2026-10-21 新建）：与 B 共用模板、共用全部内容，**有意**只差预计毕业
     # 时间 2027.09 → 2027.11（落在页眉「预计毕业：」与教育条目 time 两处）。
@@ -424,17 +403,24 @@ def main() -> int:
         for k in KEYS:
             found = [v for v in variants if norm(v) in text[k]]
             hit[k] = found[0] if found else None
-        absent = [k for k in KEYS if hit[k] is None]
+        # 版本级豁免：F 的「研究方向」按岗位改写，个别地标不再要求出现在 F 中。
+        exempt = {k for k in KEYS
+                  if any(norm(v) in LANDMARK_EXEMPT.get(k, set()) for v in variants)}
+        absent = [k for k in KEYS if hit[k] is None and k not in exempt]
         if not absent:
-            if len({hit[k] for k in KEYS}) == 1:
+            shown = [k for k in KEYS if k not in exempt]
+            if len({hit[k] for k in shown}) == 1:
                 f = norm(hit["A"])
-                cnt = {k: text[k].count(f) for k in KEYS}
+                cnt = {k: text[k].count(f) for k in shown}
                 tag = f"×{cnt['A']}" if len(set(cnt.values())) == 1 else \
-                      "次数 " + "/".join(f"{k}{cnt[k]}" for k in KEYS)
-                print(f"  ok   {tag:>14}  {f[:64]}")
+                      "次数 " + "/".join(f"{k}{cnt[k]}" for k in shown)
+                note = f"（{''.join(sorted(exempt))} 定向版不列）" if exempt else ""
+                print(f"  ok   {tag:>14}  {f[:64]}{note}")
             else:   # 各版用词不同：把各自的写法都显示出来
-                print(f"  ok   {'/'.join(KEYS) + ' 用词不同':>12}  " +
-                      " ｜ ".join(f"{k}:{norm(hit[k])[:24]}" for k in KEYS))
+                cells = [f"{k}:{norm(hit[k])[:24]}" for k in shown]
+                if exempt:
+                    cells.append(f"{''.join(sorted(exempt))}:定向版不列")
+                print(f"  ok   {'/'.join(shown) + ' 用词不同':>12}  " + " ｜ ".join(cells))
         else:
             bad += 1
             print(f"  !!   只在 {''.join(k for k in KEYS if hit[k]) or '（无）'}  —— "
@@ -443,7 +429,7 @@ def main() -> int:
     if args.check_html:
         print("== 3. 产物 HTML 没漏渲染事实 ==")
         for k in KEYS:
-            p = HTML_DIR[k] / HTML[k]
+            p = OUT_HTML / HTML[k]
             if not p.exists():
                 print(f"  !!  {k}: 缺产物 {p.name}（先跑 build.py）")
                 bad += 1
