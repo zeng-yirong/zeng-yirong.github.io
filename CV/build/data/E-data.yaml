@@ -3,13 +3,14 @@
 # 只服务 F 版：cd CV/build && python build.py --style F
 #
 # 2026-12-03（本人）：为投递阿里巴巴「日常实习生-Agent 数据方向-Qwen 基础模型」
-#   在 E（2027.11 毕业）基础上做岗位定向改写。与 E 的差异：
+#   在 E（2027.12 毕业）基础上做岗位定向改写。与 E 的差异：
 #     ① 页眉 tagline / badges 改为「Agent 数据与评测」口径
 #     ② 个人简介重写，突出数据生产、Benchmark 建设与轨迹分析
 #     ③ 研究方向删掉「指令遵循（Instruction Following）」，替换为「Agent 数据与评测」，
 #        并把 Agentic RL 放到第二条（岗位优先级）
 #     ④ 实习三组顺序改为「数据体系搭建 → 指令遵循 → Agentic RL 算法研发」
-#     ⑤ 开源顺序改为 MIFS → EnvCraft → ClawLoop（数据集/环境生产在前）
+#     ⑤ 开源顺序改为 MIFS → EnvCraft → ClawLoop（数据集/环境生产在前）；
+#        2026-12-08 新增的 PersonalTrading 排在末尾（与 E 相反）——它与本岗位方向最远
 #   论文 15 篇全量保留，顺序按 A 类成果优先；技能段继续隐藏；主页上线但不加头部链接。
 #
 # ⚠️ F **不是** E 的逐字派生版：validate.py 对 F↔E 只报告差异、不判失败。
@@ -34,7 +35,7 @@ header:
   tagline: "博士候选人 · Agent 数据与评测"
   contact_lines:                  # 每个子数组 = 一行
     - ["18845723437", "yrzeng@ir.hit.edu.cn", "哈尔滨工业大学（本部）计算学部"]
-    - ["导师：刘挺教授（校长）", "社会计算与交互机器人研究中心（赛尔实验室）", "预计毕业：2027.11"]
+    - ["导师：刘挺教授（校长）", "社会计算与交互机器人研究中心（赛尔实验室）", "预计毕业：2027.12"]
   # 外链：只显示标签 + 图标，不印明文 URL。
   links:
     - {label: "个人主页", url: "https://zeng-yirong.github.io", icon: "home"}
@@ -85,7 +86,7 @@ education:
   - school: "哈尔滨工业大学"
     degree: "直博五年级 · 博士候选人"
     major: "计算学部 · 计算机科学与技术"
-    time: "2022.09 – 至今（预计 2027.11 毕业）"
+    time: "2022.09 – 至今（预计 2027.12 毕业）"
     badges: ["科协青培博士人才", "国家奖学金"]
     bullets:
       - "导师：刘挺教授（校长）；实验室：社会计算与交互机器人研究中心"
@@ -110,19 +111,19 @@ internship:
   groups:
     - title: "长程 Work Agent 数据体系搭建"
       items:
-        - "构建 SFT 数据生产流水线，产出 2+ 万条数据、覆盖 42 类 Harness 使用场景，支撑大规模 Agent 训练数据供给"
+        - "构建 SFT 数据生产流水线，产出 2 万条数据、覆盖 42 类 Harness 使用场景，支撑大规模 Agent 训练"
         - "主导搭建 139 个 Agentic RL Tool 环境，支撑业务 Agentic RL 先导探索"
         - "设计轻量化 Harness 的交互环境，支撑大规模在线 In-Harness RL 训练，训练资源开销减少 8 倍、推理开销减少 32%"
     - title: "Agent 指令遵循性能提升"
       items:
-        - "探索RL训练下，影响 Agentic 指令遵循能力的关键因素，提出多约束下的密度控制策略，提高Reward 奖励精度，以实现低成本提升指令遵循能力，落地小艺自研模型，对话满意度 **81→89**"
-        - "轻量专家集成方法缓解多约束场景下强化学习的 reward hack 问题：平均性能 +10%、奖励精度 +12%、训练速度 3×"
+        - "探索RL训练下影响 Agentic 指令遵循的关键因素，提出多约束密度控制策略提高Reward 精度，低成本提升指令遵循能力，落地小艺自研模型，对话满意度 **81→89**"
+        - "轻量化的专家集成来缓解多约束场景下的 reward hack 问题：平均性能 +10%、奖励精度 +12%、训练速度 3×"
         - "探索在线策略蒸馏（OPD）在指令遵从中的应用，解耦-聚合修正教师在多约束下的分布，性能 +4%"
     - title: "Agentic RL 算法研发"
       items:
-        - "针对多轮长程 Agentic RL 训练中的大量无效工具交互的问题，提出通过提前截断轨迹以及轮次级别地非对称优势掩码提升RL训练稳定性与上限"
-        - "自适应快慢思考研究，提出在RL训练中，解耦熵约束策略，实现在与环境交互过程中根据问题难度自适应调整思考模式"
-        - "昇腾训练生态适配，探索 RL 训练信用分配机制，发表首篇面向通用领域基于 GRPO 进行 Agentic Tool Use 训练的论文"
+        - "针对多轮长程 Agentic RL 训练中无效工具交互过多的问题，提出提前截断轨迹与轮次级非对称优势掩码，提升RL训练稳定性与上限"
+        - "自适应思考研究，通过解耦RL训练中的熵约束策略，实现在与环境交互过程中自适应地调整思考模式"
+        - "昇腾训练生态适配，探索 RL 训练信用分配机制，发表首篇基于 GRPO 的通用领域 Agentic Tool Use 训练论文"
 
 research_focus:
   - name: "Agent 数据与评测"
@@ -164,10 +165,13 @@ opensource:
   - {name: "MIFS", desc: "多模态指令遵循数据集", time: "2026.06", metric: "11k+ downloads", link: "https://modelscope.cn/datasets/asdqfad/MIFS", detail: "支持 RLVR 训练的多模态指令遵循数据集"}
   - {name: "EnvCraft", desc: "Agentic RL 交互环境、配套训练代码及模型", time: "2026.06", metric: "⭐ 91", link: "https://github.com/zeng-yirong/EnvCraft", detail: "139 个沙箱隔离交互环境、约 2 万复杂任务，支持 claw-like agent RL 训练"}
   - {name: "ClawLoop", desc: "轻量化 Harness 及 RL 训练框架", time: "2026.06", metric: "⭐ 33", link: "https://github.com/zeng-yirong/clawloop", detail: "轻量化专门用于 Agentic RL 训练的 harness 及其训练代码 in Verl，支撑大规模在线 In-Harness RL 训练"}
+  - {name: "PersonalTrading", desc: "Agent 金融投资交易个人助手", time: "2026.12", metric: "⭐ 0", link: "https://github.com/zeng-yirong/PersonalTrading", detail: "支持A股市场的个股研究、市场预测、策略与量化因子的自动挖掘与自进化"}
 
 awards:
   - {text: "中国科协青年科技人才培育工程博士生专项计划", year: "2026", star: true}
-  - {text: "华为火花奖", year: "2026", subs: ["agent skill 渐近式披露", "指令遵循泛化性探索"]}
+  # 2026-12-08（本人要求）：华为火花奖整条删除（含两个 subs 子点）。原文以注释留存
+  # （subs = 该奖项名下的子点，版面上缩进一级），想恢复取消下面这行注释即可。
+  # - {text: "华为火花奖", year: "2026", subs: ["agent skill 渐近式披露", "指令遵循泛化性探索"]}
   - {text: "教育部国家奖学金；各级校级奖学金", year: ""}
   - {text: "ACM 省赛银牌（队长）", year: "2021"}
   - {text: "全国大学生数学竞赛二等奖", year: "2020"}

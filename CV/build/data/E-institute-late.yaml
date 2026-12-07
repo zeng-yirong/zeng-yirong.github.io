@@ -1,17 +1,18 @@
 # ============================================================
-# 样式 B · 研究院版 —— **E 版：2027.11 毕业**
+# 样式 B · 研究院版 —— **E 版：2027.12 毕业**
 # 只服务 E 版：cd CV/build && python build.py --style E
 #
 # 2026-10-21（本人）：E 是 **B 的派生版**——与 B 共用模板与全部内容，
-#   **有意只差预计毕业时间**（2027.09 → 2027.11）。
+#   **有意只差预计毕业时间**（2027.09 → 2027.12）。
 #   日期落在两处，改一处必须改另一处（validate.py 的 E↔B 比对盯着这个）：
-#     ① header.contact_lines 里的「预计毕业：2027.11」
-#     ② education[0].time 里的「2022.09 – 至今（预计 2027.11 毕业）」
+#     ① header.contact_lines 里的「预计毕业：2027.12」
+#     ② education[0].time 里的「2022.09 – 至今（预计 2027.12 毕业）」
 #
 # ⚠️ E 是**跟着 B 维护**的，不是冻结快照：以后改 B（措辞、论文、实习…）都要同步过来，
 #   validate.py 会把 E 的毕业时间掩码回 2027.09 再与 B 逐字相比，差一条就报错。
 #   别把这条比对当成噪音——它正是 E 与 B 不走样的唯一防线。
 #   2026-11-01：毕业时间由 2027.10 改 2027.11（本人要求），掩码值同步改在 validate.py:392。
+#   2026-12-07：毕业时间由 2027.11 改 2027.12（本人要求），掩码值同步改在 validate.py:386。
 #
 # 版面即结构（与 B 完全相同）：
 #   header   = 居中页眉；contact_lines 是「行 × 行内元素」，
@@ -27,7 +28,7 @@
 #   **以后只改 C 的话 A/B 会再次漂移**：改完 C 记得跑 validate.py，它会指出 A/B 少/多了哪条。
 # ============================================================
 style: "B"
-# ⚠️ version **必须与 B 逐字相同**，别在这里写「（2027.11）」：
+# ⚠️ version **必须与 B 逐字相同**，别在这里写「（2027.12）」：
 #   validate.py 的 facts() 会把 ≥6 字的数据串收进事实集合，而「研究院版」只有 4 字、被滤掉，
 #   加个日期后缀就进了集合，于是 E↔B 比对（掩码日期后要求逐字相同）会把它报成「E 多出」。
 #   要改成能区分两份的标题，得同时教 validate.py 怎么掩掉这个后缀。
@@ -43,10 +44,10 @@ page_numbers: true
 header:
   name: "曾屹荣"
   en_name: "Yirong Zeng"
-  tagline: "博士候选人 · 智能体强化学习 / 指令遵从"
+  tagline: "博士候选人 · 大模型后训练 / 智能体强化学习"
   contact_lines:                  # 每个子数组 = 一行
     - ["18845723437", "yrzeng@ir.hit.edu.cn", "哈尔滨工业大学（本部）计算学部"]
-    - ["导师：刘挺教授（校长）", "社会计算与交互机器人研究中心（SCIR）", "预计毕业：2027.11"]
+    - ["导师：刘挺教授（校长）", "社会计算与交互机器人研究中心（SCIR）", "预计毕业：2027.12"]
   # 外链：只显示标签 + 图标，**不印明文 URL**（本人 2026-09-29 要求）。
   # icon 写平台名，模板里的 ICON 字典把它换成内联 SVG（不引外链、能离线打开也能印进 PDF）。
   # 加新平台要在模板的 ICON 里加一条；写错名字不会报错，只会少一个图标，注意核对。
@@ -54,7 +55,7 @@ header:
     - {label: "个人主页", url: "https://zeng-yirong.github.io", icon: "home"}
     - {label: "谷歌学术", url: "https://scholar.google.com/citations?user=HZgQfW0AAAAJ", icon: "scholar"}
     - {label: "GitHub",   url: "https://github.com/zeng-yirong", icon: "github"}
-  badges: ["一作 9 篇（CCF-A×4）", "6 篇 CCF-A 在投", "Agentic RL · IF"]
+  badges: ["一作 9 篇（CCF-A×4）", "6 篇 CCF-A 在投", "Agentic RL"]
 
 # 显示顺序（本人 2026-09-30 定稿）：教育背景 → 研究方向 → 发表论文 → 实习经历。
 # 演变：2026-09-29 是「研究绝对优先」（研究方向 → 论文 → 实习 → 教育），
@@ -99,9 +100,10 @@ chips:
    "RLVR", "LLM Post-training"]
 
 summary: >
-  哈尔滨工业大学本部，SCIR实验室直博生，研究方向为大模型 Agentic RL后训练与指令遵循。以第一作者（含共一）在 NeurIPS、ICLR、ACL、
-  EMNLP、NAACL、COLING、IPM 等顶级会议/期刊发表论文 9 篇（CCF-A 4 篇、CCF-B 4 篇、SCI-Q1 1 篇），
-  另有 6 篇 CCF-A 在投。一段大厂的业务基础模型强化学习后训练实习经历。
+  哈尔滨工业大学本部，SCIR实验室直博生，研究方向为大模型后训练与 Agentic RL。以第一作者（含共一）在 NeurIPS、ICLR、ACL、
+  EMNLP、NAACL、COLING、IPM 等顶级会议/期刊发表论文 9 篇（CCF-A 4 篇、CCF-B 4 篇、SCI-Q1 1 篇），另有 6 篇 CCF-A 在投。
+  研究涉及多轮长程 RL 训练的奖励信用分配、长程 Work Agent 训练体系搭建、无效工具交互的抑制、指令遵循泛化性机制等。
+  一段大厂的业务基础模型强化学习后训练实习经历。
 
 # badges = 条目上的小徽章（模板 .badge）。原本只有 C 版把这两个学术身份挂在教育条目上，
 # 2026-09-28 起 A/B 跟进。与页眉那三枚徽章（header.badges）不重复：那里写的是论文数量。
@@ -109,7 +111,7 @@ education:
   - school: "哈尔滨工业大学"
     degree: "直博五年级 · 博士候选人"
     major: "计算学部 · 计算机科学与技术"
-    time: "2022.09 – 至今（预计 2027.11 毕业）"
+    time: "2022.09 – 至今（预计 2027.12 毕业）"
     badges: ["科协青培博士人才", "国家奖学金"]
     bullets:
       - "导师：刘挺教授（校长）；实验室：社会计算与交互机器人研究中心（SCIR）"
@@ -136,18 +138,18 @@ internship:
   groups:
     - title: "Agentic RL 算法研发"
       items:
-        - "针对多轮长程 Agentic RL 训练中的大量无效工具交互的问题，提出通过提前截断轨迹以及轮次级别地非对称优势掩码提升RL训练稳定性与上限【**NeurIPS 2026**; ICLR2027 在投】"
-        - "自适应快慢思考研究，提出在RL训练中，解耦熵约束策略，实现在与环境交互过程中根据问题难度自适应调整思考模式 【**AutoTool, ICLR 2026**】"
-        - "昇腾训练生态适配，探索 RL 训练信用分配机制，发表首篇面向通用领域基于 GRPO 进行 Agentic Tool Use 训练的论文【**Tool Zero, EMNLP 2025**; iTool, EMNLP 2025】"
+        - "针对多轮长程 Agentic RL 训练中无效工具交互过多的问题，提出提前截断轨迹与轮次级非对称优势掩码，提升RL训练稳定性与上限【**NeurIPS 2026**; ICLR2027 在投】"
+        - "自适应思考研究，通过解耦RL训练中的熵约束策略，实现在与环境交互过程中自适应地调整思考模式 【**ICLR 2026**】"
+        - "昇腾训练生态适配，探索 RL 训练信用分配机制，发表首篇基于 GRPO 的通用领域 Agentic Tool Use 训练论文【**Tool Zero, EMNLP 2025**; iTool, EMNLP 2025】"
     - title: "长程 Work Agent 训练体系搭建"
       items:
-        - "构建 SFT 数据生产流水线，产出 2+ 万条数据、覆盖 42 类 Harness 使用场景，支撑大规模 Agent 训练数据供给【NeurIPS 2026】"
+        - "构建 SFT 数据生产流水线，产出 2 万条数据、覆盖 42 类 Harness 使用场景，支撑大规模 Agent 训练【NeurIPS 2026】"
         - "主导搭建 139 个 Agentic RL Tool 环境，支撑业务 Agentic RL 先导探索【ICLR 2027 在投】"
         - "设计轻量化 Harness，支撑大规模在线 In-Harness RL 训练，训练资源开销减少 8 倍、推理开销减少 32%【AAAI 2027 在投】"
     - title: "Agent 指令遵循性能提升"
       items:
-        - "探索RL训练下，影响 Agentic 指令遵循能力的关键因素，提出多约束下的密度控制策略，提高Reward 奖励精度，以实现低成本提升指令遵循能力，落地小艺自研模型，对话满意度 **81→89**【ICLR 2027 在投】"
-        - "轻量专家集成方法缓解多约束场景下强化学习的 reward hack 问题：平均性能 +10%、奖励精度 +12%、训练速度 3× 【**TinyJudge, ACL 2026**】"
+        - "探索RL训练下影响 Agentic 指令遵循的关键因素，提出多约束密度控制策略提高Reward 精度，低成本提升指令遵循能力，落地小艺自研模型，对话满意度 **81→89**【ICLR 2027 在投】"
+        - "轻量化的专家集成来缓解多约束场景下的 reward hack 问题：平均性能 +10%、奖励精度 +12%、训练速度 3× 【**ACL 2026**】"
         - "探索在线策略蒸馏（OPD）在指令遵从中的应用，解耦-聚合修正教师在多约束下的分布，性能 +4%【ICLR 2027 在投】"
 
 research_focus:
@@ -191,15 +193,16 @@ publications:
 
 # link 写完整 URL（https://…），模板渲染成名称上的超链接，正文里不再出现明文 URL。
 opensource:
+  - {name: "PersonalTrading", desc: "Agent 金融投资交易个人助手", time: "2026.12", metric: "⭐ 0", link: "https://github.com/zeng-yirong/PersonalTrading", detail: "支持A股市场的个股研究、市场预测、策略与量化因子的自动挖掘与自进化"}
   - {name: "ClawLoop", desc: "轻量化 Harness 及 RL 训练框架", time: "2026.06", metric: "⭐ 33", link: "https://github.com/zeng-yirong/clawloop", detail: "轻量化专门用于 Agentic RL 训练的 harness 及其训练代码 in Verl，支撑大规模在线 In-Harness RL 训练"}
-  - {name: "ClawForge (EnvCraft)", desc: "Agentic RL 交互环境、配套训练代码及模型", time: "2026.06", metric: "⭐ 91", link: "https://github.com/zeng-yirong/EnvCraft", detail: "139 个沙箱隔离交互环境、约 2 万复杂任务，支持 claw-like agent RL 训练"}
+  - {name: "EnvCraft", desc: "Agentic RL 交互环境、配套训练代码及模型", time: "2026.06", metric: "⭐ 91", link: "https://github.com/zeng-yirong/EnvCraft", detail: "139 个沙箱隔离交互环境、约 2 万复杂任务，支持 claw-like agent RL 训练"}
   - {name: "MIFS", desc: "多模态指令遵循数据集", time: "2026.06", metric: "11k+ downloads", link: "https://modelscope.cn/datasets/asdqfad/MIFS", detail: "支持 RLVR 训练的多模态指令遵循数据集"}
 
 awards:
   - {text: "中国科协青年科技人才培育工程博士生专项计划", year: "2026", star: true}
-  # subs = 该奖项名下的子点，逐条列出（本人要求：火花奖这两个主题 = 两个火花奖，
-  # 不再挤在一个括号里）。子点在版面上缩进一级、不带 ◆，见模板 .award-subs。
-  - {text: "华为火花奖", year: "2026", subs: ["agent skill 渐近式披露", "指令遵循泛化性探索"]}
+  # 2026-12-08（本人要求）：华为火花奖整条删除（含两个 subs 子点）。原文以注释留存
+  # （subs = 该奖项名下的子点，版面上缩进一级），想恢复取消下面这行注释即可。
+  # - {text: "华为火花奖", year: "2026", subs: ["agent skill 渐近式披露", "指令遵循泛化性探索"]}
   - {text: "教育部国家奖学金；各级校级奖学金", year: ""}
   - {text: "ACM 省赛银牌（队长）", year: "2021"}
   - {text: "全国大学生数学竞赛二等奖", year: "2020"}

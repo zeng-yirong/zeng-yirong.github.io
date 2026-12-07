@@ -451,9 +451,21 @@
     </section>
 
     {%- elif blk == 'skills' %}
+    {% if d.skills_comment_only %}
+    <!-- 技能：按本人 2026-12-08 的要求暂不显示，标记保留备用。
+         要启用就改数据 data/C-talent.yaml 里的 skills_comment_only（删掉或改 false）后重建；
+         别直接改这个产物文件，build.py 一跑就覆盖。
+         坑：HTML 注释里不能出现连续两个短横线（会提前结束注释），改技能数据时别写进那两个字符。
+         下面的标记与 else 分支是同一段（元素与内容一样，只有换行处的空白不同），
+         删掉开关就能原样启用，不必翻 git 历史。 -->
+    <!-- <section><h2><span class="dot">{{ ICON.skills }}</span>技能</h2>
+      <div class="skill-block">{% for s in d.skills %}<p class="skill-line"><b>{{ s.group }}：</b>{{ s["items"] | join('、') }}</p>{% endfor %}</div>
+    </section> -->
+    {% else %}
     <section{% if cls %} class="{{ cls }}"{% endif %}><h2><span class="dot">{{ ICON.skills }}</span>技能</h2>
       <div class="skill-block">{% for s in d.skills %}<p class="skill-line"><b>{{ s.group }}：</b>{{ s["items"] | join('、') }}</p>{% endfor %}</div>
     </section>
+    {% endif %}
     {%- endif %}
   {%- endmacro %}
 
@@ -462,7 +474,10 @@
         所以只有下面两个单栏分支把它传给宏 -#}
     {%- set brk = 'pgbreak' if (row is mapping and row.pgbreak) else '' %}
     {%- if row is mapping and row.pair %}{# 数组 + 逐行栏宽比：两栏高度差多少就配多少宽，别留空档 #}
-    <div class="cols2" style="grid-template-columns:{{ row.ratio[0] }}fr {{ row.ratio[1] }}fr">{{ section(row.pair[0]) }}{{ section(row.pair[1]) }}</div>
+    {#- 右栏是技能段且它被设成 comment_only 时，右栏只剩一段注释（不是元素、不占格），
+        这时让左栏占满整行——否则「其他项目」会缩在 1.12fr 的半栏里、右边空一半。 #}
+    {%- set right_hidden = d.skills_comment_only and row.pair[1] == 'skills' %}
+    <div class="cols2" style="grid-template-columns:{% if right_hidden %}1fr{% else %}{{ row.ratio[0] }}fr {{ row.ratio[1] }}fr{% endif %}">{{ section(row.pair[0]) }}{{ section(row.pair[1]) }}</div>
     {%- elif row is string or row is mapping %}
     {# 整块段落也可以写成 {block: 段落名, pgbreak: true}——名字从 row.block 取，
        光写成字符串的段落（如 `- publications`）带不了断页，见 build.py 的 C_KEYS["block"] #}

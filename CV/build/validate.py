@@ -43,7 +43,7 @@ HTML = {"A": "zengyirong-resume-A-general.html", "B": "zengyirong-resume-B-insti
         "E": "zengyirong-resume-E-institute-late.html",
         "F": "zengyirong-resume-E-data.html"}
 LABEL = {"A": "通用版", "B": "研究院版", "C": "人才计划版",
-         "E": "研究院版 2027.11", "F": "Agent数据版"}
+         "E": "研究院版 2027.12", "F": "Agent数据版"}
 # 参与逐条核对与展示的版本；E 是 B 的派生版、F 是 E 的岗位定向版，同样要过地标与渲染检查。
 # ⚠️ 这个串只驱动第 2、3 节。第 1 节的事实比对是**逐对硬编码**的（A↔B、A↔C、F↔E、E↔B），
 #    新加版本时别忘了在那边也接上——只改这里等于「地标查得到、内容漂移看不见」。
@@ -78,7 +78,9 @@ ONLY_IN = {
         "RESEARCH INTERESTS", "PUBLICATIONS", "INDUSTRY EXPERIENCE", "EDUCATION",
         "OPEN SOURCE", "HONORS & AWARDS", "PROJECTS", "SKILLS",
         # 页眉徽章话术（A 的 title_chips 为空，侧栏不放头衔）
-        "一作 9 篇（CCF-A×4）", "6 篇 CCF-A 在投", "Agentic RL · IF",
+        # 2026-12-08（本人要求）：第三枚从「Agentic RL · IF」改成「Agentic RL」——
+        # 「Agentic RL」本身不足 6 字、不入事实集合，所以这条豁免要跟着删，否则会报「豁免已失效」。
+        "一作 9 篇（CCF-A×4）", "6 篇 CCF-A 在投",
         # B 把毕业时间单列（"预计毕业：2027.09"），A/C 塞在学制括号里（仍是 2027.06），
         # 故只有 B 有独立的这一条；教育条目 time 整串也随之不同（2026-11-13 本人要求 B 改 2027.09）。
         "2027.09",
@@ -133,9 +135,8 @@ LANDMARKS = [
     "Less Harness, More Signal: Efficient In-Harness RL for Autonomous Agents",
     "Not Every Tool Call Helps: Fine-Grained Credit Assignment for Efficient Tool-Integrated Reasoning",
     "Towards Scalable RLVR: Multimodal Instruction Following Data Synthesis and Distillation",
-    # 6 项荣誉
+    # 5 项荣誉（2026-12-08 本人要求删掉「华为火花奖」及其两个子点，五份一起删的）
     "中国科协青年科技人才培育工程博士生专项计划",
-    "华为火花奖",
     "教育部国家奖学金；各级校级奖学金",
     "ACM 省赛银牌（队长）",
     "全国大学生数学竞赛二等奖",
@@ -169,10 +170,10 @@ LANDMARKS = [
     # 2026-12-03：F（E-data）写作「社会计算与交互机器人研究中心（赛尔实验室）」，有的位置不带括号。
     # 用中心名本身做地标，各版写法都包含它。
     "社会计算与交互机器人研究中心",
-    # A/C 写 2027.06，B 写 2027.09，E 写 2027.11——三种写法都必须还在。
-    # E 是 B 的派生版，**有意**把毕业时间写成 2027.11，故写成元组（见上面 137 行那条的用法）。
+    # A/C 写 2027.06，B 写 2027.09，E/F 写 2027.12——三种写法都必须还在。
+    # E 是 B 的派生版，**有意**把毕业时间写成 2027.12，故写成元组（见上面 137 行那条的用法）。
     # 代价：这条会走「各版用词不同」的分支打印，不再显示次数——预期行为，不是毛病。
-    ("2027.06", "2027.09", "2027.11"),
+    ("2027.06", "2027.09", "2027.12"),
     # 关键数字（最容易在改写时被顺手改掉）
     "139",
     "81→89",
@@ -236,6 +237,12 @@ UNRENDERED = {
         # 注意「CCF-A 在投」不在此列——正文（教育背景要点、summary）里写着它，所以它仍然
         # 可见，列进来会报「豁免已失效」。
         "一作已发表论文", "CCF-A 已发表",
+        # 技能段：本人 2026-12-08 要求 C 的技能段也不显示（做法与 B 同一套：标记以注释留在
+        # 产物里，开关是数据里的 skills_comment_only）。注释里的字页面上看不到，所以算「不渲染」。
+        # 「Instruction Following」「Agent Harness」不在此列——研究方向标题/要点里也写着它们。
+        "Agentic RL / RLVR", "Tool Learning",
+        "Python/C++", "PyTorch", "Verl / veRL 训练框架", "GRPO / OPD / DPO",
+        "华为昇腾 NPU", "English",
         *HIDDEN_NOTES,
     },
 }
@@ -376,18 +383,18 @@ def main() -> int:
         print(f"  F 与 E 一致（{len(fs['F'])} 项）")
 
     # E = B 的派生版（2026-10-21 新建）：与 B 共用模板、共用全部内容，**有意**只差预计毕业
-    # 时间 2027.09 → 2027.11（落在页眉「预计毕业：」与教育条目 time 两处）。
+    # 时间 2027.09 → 2027.12（落在页眉「预计毕业：」与教育条目 time 两处）。
     # 与上面 D↔C 不同，这里**判失败**：本人的要求是「E 跟着 B 走」，两边本就该只差这一个日期。
     #
-    # 做法是**掩码日期后要求完全相等**，而不是列举豁免项：把 E 的事实碎片里的 2027.11 换回
+    # 做法是**掩码日期后要求完全相等**，而不是列举豁免项：把 E 的事实碎片里的 2027.12 换回
     # 2027.09，再与 B 的集合逐条比。这样两个方向都抓得住（B 改了没同步 E、E 改了没跟着 B），
     # 也不会因为 B 将来改措辞而变脆——不需要 ONLY_IN["E"]，掩码之后两边本就该一模一样。
     # 报错时逐条打印，照着同步即可；这正是 A↔B 那套要求，只是多了「差一个日期」的豁免。
-    norm_e  = {f.replace("2027.11", "2027.09") for f in fs["E"]}
+    norm_e  = {f.replace("2027.12", "2027.09") for f in fs["E"]}
     extra_e = norm_e - fs["B"]
     miss_e  = fs["B"] - norm_e
     if not extra_e and not miss_e:
-        print(f"  E 与 B 只差毕业时间（{len(fs['E'])} 项，掩码 2027.11→2027.09 后逐字相同）")
+        print(f"  E 与 B 只差毕业时间（{len(fs['E'])} 项，掩码 2027.12→2027.09 后逐字相同）")
     else:
         bad += 1
         print("  E 与 B 除了毕业时间还有别的差异（E 要跟着 B 走，先同步）：")

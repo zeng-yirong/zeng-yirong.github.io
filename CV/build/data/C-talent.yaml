@@ -31,7 +31,7 @@ version: "人才计划版"
 hero:
   name: "曾屹荣"
   en_name: "Yirong Zeng"
-  tagline: "博士候选人 · 智能体强化学习 / 指令遵从"
+  tagline: "博士候选人 · 大模型后训练 / 智能体强化学习"
   phone: "18845723437"
   email: "yrzeng@ir.hit.edu.cn"
   advisor: "刘挺教授（校长）"
@@ -108,6 +108,8 @@ order:
   - {pair: [{rail: [projects], icon: "projects", title: "其他项目"}, skills],
      ratio: [1.12, 0.88]}       # 这行反过来：其他项目才是高栏；别压到 260px 以下，
                                 # 否则「惊堂木 … 小程序」那行的「主导开发」会被折成「主导开 / 发」
+                                # 2026-12-08：skills_comment_only 打开后右栏只剩注释，
+                                # 模板会让左栏占满整行（ratio 这时不再生效）
 
 # 经历时间轴：education / internship / research_focus / opensource / projects
 # 条目字段（按需出现）：
@@ -147,18 +149,18 @@ timeline:
     groups:
       - title: "Agentic RL 算法研发"
         items:
-          - "针对多轮长程 Agentic RL 训练中的大量无效工具交互的问题，提出通过提前截断轨迹以及轮次级别地非对称优势掩码提升RL训练稳定性与上限【**NeurIPS 2026**; ICLR2027 在投】"
-          - "自适应快慢思考研究，提出在RL训练中，解耦熵约束策略，实现在与环境交互过程中根据问题难度自适应调整思考模式 【**AutoTool, ICLR 2026**】"
-          - "昇腾训练生态适配，探索 RL 训练信用分配机制，发表首篇面向通用领域基于 GRPO 进行 Agentic Tool Use 训练的论文【**Tool Zero, EMNLP 2025**; iTool, EMNLP 2025】"
+          - "针对多轮长程 Agentic RL 训练中无效工具交互过多的问题，提出提前截断轨迹与轮次级非对称优势掩码，提升RL训练稳定性与上限【**NeurIPS 2026**; ICLR2027 在投】"
+          - "自适应思考研究，通过解耦RL训练中的熵约束策略，实现在与环境交互过程中自适应地调整思考模式 【**ICLR 2026**】"
+          - "昇腾训练生态适配，探索 RL 训练信用分配机制，发表首篇基于 GRPO 的通用领域 Agentic Tool Use 训练论文【**Tool Zero, EMNLP 2025**; iTool, EMNLP 2025】"
       - title: "长程 Work Agent 训练体系搭建"
         items:
-          - "构建 SFT 数据生产流水线，产出 2+ 万条数据、覆盖 42 类 Harness 使用场景，支撑大规模 Agent 训练数据供给【NeurIPS 2026】"
+          - "构建 SFT 数据生产流水线，产出 2 万条数据、覆盖 42 类 Harness 使用场景，支撑大规模 Agent 训练【NeurIPS 2026】"
           - "主导搭建 139 个 Agentic RL Tool 环境，支撑业务 Agentic RL 先导探索【ICLR 2027 在投】"
           - "设计轻量化 Harness，支撑大规模在线 In-Harness RL 训练，训练资源开销减少 8 倍、推理开销减少 32%【AAAI 2027 在投】"
       - title: "Agent 指令遵循性能提升"
         items:
-          - "探索RL训练下，影响 Agentic 指令遵循能力的关键因素，提出多约束下的密度控制策略，提高Reward 奖励精度，以实现低成本提升指令遵循能力，落地小艺自研模型，对话满意度 **81→89**【ICLR 2027 在投】"
-          - "轻量专家集成方法缓解多约束场景下强化学习的 reward hack 问题：平均性能 +10%、奖励精度 +12%、训练速度 3× 【**TinyJudge, ACL 2026**】"
+          - "探索RL训练下影响 Agentic 指令遵循的关键因素，提出多约束密度控制策略提高Reward 精度，低成本提升指令遵循能力，落地小艺自研模型，对话满意度 **81→89**【ICLR 2027 在投】"
+          - "轻量化的专家集成来缓解多约束场景下的 reward hack 问题：平均性能 +10%、奖励精度 +12%、训练速度 3× 【**ACL 2026**】"
           - "探索在线策略蒸馏（OPD）在指令遵从中的应用，解耦-聚合修正教师在多约束下的分布，性能 +4%【ICLR 2027 在投】"
   - type: research_focus
     time: "2024 – 至今"
@@ -175,6 +177,14 @@ timeline:
       - "在给出回答的同时额外满足用户指定的约束条件，是智能体对话与长程任务执行的必备能力"
       - "研究覆盖：RL 训练下指令遵从泛化性机制与上限提升（ACL 2026、ICLR 2027 在投）、多模态指令遵循 RL 数据合成（ACL-ARR 在投）、在线策略蒸馏 OPD 在其上的应用（ICLR 2027 在投）"
   - type: opensource
+    time: "2026.12"
+    meta: "⭐ 0"
+    logo: "github"
+    title: "PersonalTrading"
+    sub: "Agent 金融投资交易个人助手"
+    body: "支持A股市场的个股研究、市场预测、策略与量化因子的自动挖掘与自进化"
+    link: "https://github.com/zeng-yirong/PersonalTrading"
+  - type: opensource
     time: "2026.06"
     meta: "⭐ 33"
     logo: "github"
@@ -186,7 +196,7 @@ timeline:
     time: "2026.06"
     meta: "⭐ 91"
     logo: "github"
-    title: "ClawForge (EnvCraft)"
+    title: "EnvCraft"
     sub: "Agentic RL 交互环境、配套训练代码及模型"
     body: "139 个沙箱隔离交互环境、约 2 万复杂任务，支持 claw-like agent RL 训练"
     link: "https://github.com/zeng-yirong/EnvCraft"
@@ -212,9 +222,10 @@ timeline:
 # ---------------- 以下内容与 A/B 两份一致（事实层） ----------------
 
 summary: >
-  哈尔滨工业大学本部，SCIR实验室直博生，研究方向为大模型 Agentic RL后训练与指令遵循。以第一作者（含共一）在 NeurIPS、ICLR、ACL、
-  EMNLP、NAACL、COLING、IPM 等顶级会议/期刊发表论文 9 篇（CCF-A 4 篇、CCF-B 4 篇、SCI-Q1 1 篇），
-  另有 6 篇 CCF-A 在投。一段大厂的业务基础模型强化学习后训练实习经历。
+  哈尔滨工业大学本部，SCIR实验室直博生，研究方向为大模型后训练与 Agentic RL。以第一作者（含共一）在 NeurIPS、ICLR、ACL、
+  EMNLP、NAACL、COLING、IPM 等顶级会议/期刊发表论文 9 篇（CCF-A 4 篇、CCF-B 4 篇、SCI-Q1 1 篇），另有 6 篇 CCF-A 在投。
+  研究涉及多轮长程 RL 训练的奖励信用分配、长程 Work Agent 训练体系搭建、无效工具交互的抑制、指令遵循泛化性机制等。
+  一段大厂的业务基础模型强化学习后训练实习经历。
 
 # tier: A/B/P(在投); first: 独一; co: 共一
 # url: 论文链接，渲染成标题上的超链接（不再明文显示）。来源：CV/zeng-yirong_resume_all.docx；
@@ -250,14 +261,20 @@ publications:
 
 awards:
   - {text: "中国科协青年科技人才培育工程博士生专项计划", year: "2026"}
-  # subs = 该奖项名下的子点，逐条列出（本人要求：火花奖这两个主题 = 两个火花奖，
-  # 不再挤在一个括号里）。子点在版面上缩进一级、不带 🏅，见模板 .award-subs。
-  - {text: "华为火花奖", year: "2026", subs: ["agent skill 渐近式披露", "指令遵循泛化性探索"]}
+  # 2026-12-08（本人要求）：华为火花奖整条删除（含两个 subs 子点）。原文以注释留存
+  # （subs = 该奖项名下的子点，版面上缩进一级），想恢复取消下面这行注释即可。
+  # - {text: "华为火花奖", year: "2026", subs: ["agent skill 渐近式披露", "指令遵循泛化性探索"]}
   - {text: "教育部国家奖学金；各级校级奖学金", year: ""}
   - {text: "ACM 省赛银牌（队长）", year: "2021"}
   - {text: "全国大学生数学竞赛二等奖", year: "2020"}
   - {text: "全国大学生数学建模竞赛一等奖", year: "2019"}
 
+# 技能段：本人 2026-12-08 的要求是**不显示，但不要删**——标记以 HTML 注释的形式留在产物里，
+# 数据也留着，用 skills_comment_only 控制显示：
+#   缺省（不写这个键）或 false = 正常渲染技能段
+#   true                          = 只把技能段标记原样写成一段 HTML 注释（当前状态）
+# 启用时改这一行即可（模板里注释与渲染用的是同一段标记，逐字相同），**不要直接改产物 HTML**。
+skills_comment_only: true
 skills:
   - {group: "研究方向", items: ["Agentic RL / RLVR", "Tool Learning", "Instruction Following", "Agent Harness"]}
   - {group: "技术栈", items: ["Python/C++", "PyTorch", "Verl / veRL 训练框架", "GRPO / OPD / DPO", "华为昇腾 NPU"]}

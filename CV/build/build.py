@@ -11,7 +11,7 @@
   B 研究院版   data/B-institute.yaml         style-B-minimal.html.j2        zengyirong-resume-B-institute.*
   C 人才计划版 data/C-talent.yaml            style-C-tech-timeline.html.j2  zengyirong-resume-C-talent.*
   E 研究院版   data/E-institute-late.yaml    （同 B，与 B 共用）             zengyirong-resume-E-institute-late.*
-              2027.11 毕业
+              2027.12 毕业
   F Agent数据版 data/E-data.yaml             （同 B，与 B 共用）             zengyirong-resume-E-data.*
               E 的岗位定向版
 
@@ -51,11 +51,11 @@ VARIANTS = {
     "C": {"basename": "C-talent",    "data": "C-talent.yaml",    "label": "人才计划版",
           "tpl": "style-C-tech-timeline.html.j2"},
     # E = B 的派生版（2026-10-21 本人要求）：与 B 共用模板与全部内容，**有意只差预计毕业时间**
-    #   （2027.09 → 2027.11）。HTML 与其余各版一样出到站点的 static/cv/。
+    #   （2027.09 → 2027.12）。HTML 与其余各版一样出到站点的 static/cv/。
     #   ⚠️ E **跟着 B 维护**，不是冻结快照：以后改 B（措辞、论文、实习…）都要同步过来，
     #   validate.py 的 E↔B 比对（把 E 的日期掩码回 2027.09 再与 B 逐字相比）会抓住漏同步。
     "E": {"basename": "E-institute-late", "data": "E-institute-late.yaml",
-          "label": "研究院版 2027.11", "tpl": "style-B-minimal.html.j2"},
+          "label": "研究院版 2027.12", "tpl": "style-B-minimal.html.j2"},
     # F = E 的岗位定向版（2026-12-03 本人要求）：投递阿里巴巴「日常实习生-Agent 数据方向」。
     #   以 E 为底，研究方向改为「Agent 数据与评测」、简介/页眉同步改写；模板仍用 B。
     #   与 E 的差异只报告、不判失败——它是定向改写，不是 E 的逐字派生版。
@@ -229,6 +229,16 @@ def check(style: str, d: dict, path: Path) -> list:
         if d.get("kpis_comment_only") and not d.get("kpis"):
             errs.append("kpis_comment_only 为 true，但 kpis 是空的：产物里不会留下任何注释，"
                         "将来想启用这条横条时无从下手（要么把 kpis 填上，要么删掉这个开关）")
+
+        # 技能段的开关（2026-12-08 本人要求隐藏 C 的技能段，做法与 kpis 同一套）。
+        # 两类静默失效同样要挡：写成字符串 "false" 会被当成真→技能段凭空消失；
+        # 为 true 但 skills 为空→产物里连注释都没有，将来想启用时无从下手。
+        if "skills_comment_only" in d and not isinstance(d["skills_comment_only"], bool):
+            errs.append(f"skills_comment_only 必须是 true/false，现在是 "
+                        f"{d['skills_comment_only']!r}——写成字符串会被当成真，技能段会凭空消失")
+        if d.get("skills_comment_only") and not d.get("skills"):
+            errs.append("skills_comment_only 为 true，但 skills 是空的：产物里不会留下任何注释，"
+                        "将来想启用技能段时无从下手（要么把 skills 填上，要么删掉这个开关）")
 
     # 页码开关（见 PAGE_FOOTER 那段注释）。两类静默问题都要挡：
     # 写 "false" 会被当成真、页码凭空出现；而 @page 下边距为 0 的版式底部没有页脚带子，
