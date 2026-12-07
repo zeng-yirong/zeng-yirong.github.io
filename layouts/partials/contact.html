@@ -14,10 +14,10 @@
                                 {{ end }}
                                 {{ end }}
 
-                                {{/* 三个版本的简历（HTML）。产物在 static/cv/，Hugo 原样发布到 /cv/。
-                                     必须走 relURL —— 用 relLangURL 的话英文页会拼出 /en/cv/…（404），
-                                     和 head.html 里 favicon 那条是同一类坑。
-                                     这一栏在 xl 断点只有 ~250px 宽，三个链接允许自然折行（别加 text-nowrap）。 */}}
+                                {{/* 简历（HTML），2026-12-07 起主页只列出 E 研究院版。产物在 static/cv/，
+                                     Hugo 原样发布到 /cv/。必须走 relURL —— 用 relLangURL 的话英文页
+                                     会拼出 /en/cv/…（404），和 head.html 里 favicon 那条是同一类坑。
+                                     这一栏在 xl 断点只有 ~250px 宽，链接允许自然折行（别加 text-nowrap）。 */}}
                                 {{ with .Site.Params.contact.cv }}
                                 <li class="mb-0">
                                     <i class="{{ .icon }} fa-fw fa-lg mr-2"></i>{{ .prefix }}

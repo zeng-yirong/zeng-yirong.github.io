@@ -81,7 +81,7 @@ disableKinds = ["taxonomy", "term", "rss"]
         [languages.en.params.profile]
             enable = true
             name = "Yirong Zeng (曾屹荣)"
-            tagline = "Ph.D. Candidate · Agentic RL / Instruction Following"
+            tagline = "Ph.D. Candidate · LLM Post-Training / Agentic RL"
             avatar = "me.png"
 
         [languages.en.params.contact]
@@ -105,21 +105,26 @@ disableKinds = ["taxonomy", "term", "rss"]
             url = "https://github.com/zeng-yirong"
             text = "GitHub"
 
-            # 三个版本的简历（HTML）。产物在 static/cv/，Hugo 原样发布到 /cv/。
+            # 简历（HTML）。产物在 static/cv/，Hugo 原样发布到 /cv/。
+            # 2026-12-07 本人要求：主页只显示 E 研究院版；A/B/C/E-data 不再露出，
+            # 以注释保留（产物仍在 static/cv/，直接访问 /cv/… 依然能打开）。
             # ⚠️ 模板里必须用 relURL（不是 relLangURL）—— 后者在 /en/ 页会拼出 /en/cv/… 而 404。
-            # ⚠️ 这三份都是**中文**简历，所以即使英文页也标出语言，别让读者以为点了会看到英文版。
+            # ⚠️ 这份是**中文**简历，所以即使英文页也标出语言，别让读者以为点了会看到英文版。
             [languages.en.params.contact.cv]
                 icon = "fas fa-file-alt"
                 prefix = "CV (中文)"
                 [[languages.en.params.contact.cv.list]]
-                url = "/cv/zengyirong-resume-A-general.html"
-                text = "General"
-                [[languages.en.params.contact.cv.list]]
-                url = "/cv/zengyirong-resume-B-institute.html"
+                url = "/cv/zengyirong-resume-E-institute-late.html"
                 text = "Institute"
-                [[languages.en.params.contact.cv.list]]
-                url = "/cv/zengyirong-resume-C-talent.html"
-                text = "Talent"
+                # [[languages.en.params.contact.cv.list]]
+                # url = "/cv/zengyirong-resume-A-general.html"
+                # text = "General"
+                # [[languages.en.params.contact.cv.list]]
+                # url = "/cv/zengyirong-resume-B-institute.html"
+                # text = "Institute"
+                # [[languages.en.params.contact.cv.list]]
+                # url = "/cv/zengyirong-resume-C-talent.html"
+                # text = "Talent"
 
         # 求职状态（2026-11-02 加）：label 渲染成**姓名/头衔下的状态胶囊**，wechat 那行落在
         # 右侧联系方式栏（contact.html 里读这一段的 wechat_label / wechat）。
@@ -229,7 +234,7 @@ disableKinds = ["taxonomy", "term", "rss"]
         [languages.zh.params.profile]
             enable = true
             name = "曾屹荣 (Yirong Zeng)"
-            tagline = "博士候选人 · 智能体强化学习 / 指令遵从"
+            tagline = "博士候选人 · 大模型后训练 / 智能体强化学习"
             avatar = "me.png"
 
         [languages.zh.params.contact]
@@ -250,19 +255,22 @@ disableKinds = ["taxonomy", "term", "rss"]
             url = "https://github.com/zeng-yirong"
             text = "GitHub"
 
-            # 三个版本的简历（HTML）。说明与坑见英文侧同样的注释。
+            # 简历（HTML），主页只显示 E 研究院版；说明与坑见英文侧同样的注释。
             [languages.zh.params.contact.cv]
                 icon = "fas fa-file-alt"
                 prefix = "CV"
                 [[languages.zh.params.contact.cv.list]]
-                url = "/cv/zengyirong-resume-A-general.html"
-                text = "通用"
-                [[languages.zh.params.contact.cv.list]]
-                url = "/cv/zengyirong-resume-B-institute.html"
+                url = "/cv/zengyirong-resume-E-institute-late.html"
                 text = "研究院"
-                [[languages.zh.params.contact.cv.list]]
-                url = "/cv/zengyirong-resume-C-talent.html"
-                text = "人才计划"
+                # [[languages.zh.params.contact.cv.list]]
+                # url = "/cv/zengyirong-resume-A-general.html"
+                # text = "通用"
+                # [[languages.zh.params.contact.cv.list]]
+                # url = "/cv/zengyirong-resume-B-institute.html"
+                # text = "研究院"
+                # [[languages.zh.params.contact.cv.list]]
+                # url = "/cv/zengyirong-resume-C-talent.html"
+                # text = "人才计划"
 
         # 求职状态（2026-11-02 加），说明见英文侧同样的注释。
         [languages.zh.params.job_search]
